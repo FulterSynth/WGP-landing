@@ -1,11 +1,15 @@
 /* =========================================================
    AT-888 / AT-9022 — script.js (замовлення через Make Webhook)
+
+   Механіка «Збери свою акцію»: на сторінці лише кнопки «Купити».
+   Після натискання відкривається вікно набору: комірка 1 — обраний
+   комплект, комірка 2 — порожня, туди можна (необов'язково) покласти
+   одне доповнення. Будь-яке доповнення коштує однаково: +ADDON_PRICE.
+
    Сценарій Make «WGP» визначає товар у LP-CRM за назвою:
-   назва містить "AT-9022" → product_id 8, "AT-888" → product_id 7,
-   інакше → 5 (WGP). Ціна береться з поля price.
-   «Збери свою акцію»: доповнення додається до назви
-   "... + Доповнення: <назва>", а price лишається ціною комплекту.
-   Make додає другий товар за ADDON_PRICE (200 грн):
+   "AT-9022" → product_id 8, "AT-888" → 7, інакше → 5 (WGP).
+   Ціна (price) — ціна комплекту. Доповнення додається до назви
+   "... + Доповнення: <назва>", і Make додає другий товар за 200 грн:
    "гірлянд" → 9, "ліхтарик" → 10, "лампа E27" → 11.
    ========================================================= */
 
@@ -13,81 +17,159 @@
   'use strict';
 
   const MAKE_WEBHOOK_URL = 'https://hook.eu1.make.com/hmmvr88wndy4t4h026hmkkbwmene7bjk';
-
-  const VARIANTS = {
-    'AT-888': { product: 'Сонячна станція AT-888', price: 1490 },
-    'AT-9022': { product: 'Сонячна станція AT-9022', price: 1690 }
-  };
-
   const ADDON_PRICE = 200; // має збігатися з ціною доповнення в сценарії Make
 
-  const GIFTS = {
-    garland: 'USB-гірлянда «Роса» 3 м',
-    flashlight: 'кишеньковий ліхтарик MX511S',
-    bulb: 'лампа E27 з акумулятором'
+  const VARIANTS = {
+    'AT-888': { product: 'Сонячна станція AT-888', price: 1490, img: 'img/at888-1.webp' },
+    'AT-9022': { product: 'Сонячна станція AT-9022', price: 1690, img: 'img/at9022-1.webp' }
   };
 
-  const form = document.getElementById('orderForm');
-  const submitBtn = document.getElementById('submitBtn');
-  const formNote = document.getElementById('formNote');
-  const stickyBuy = document.getElementById('stickyBuy');
-  const stickyModel = document.getElementById('stickyModel');
-  const stickyPrice = document.getElementById('stickyPrice');
-  const orderPrice = document.getElementById('orderPrice');
-  const orderSection = document.getElementById('order');
-  const radios = document.querySelectorAll('input[name="variant"]');
+  const ADDONS = {
+    garland: { name: 'USB-гірлянда «Роса» 3 м', short: 'USB-гірлянда', img: 'img/gift-garland.webp' },
+    flashlight: { name: 'кишеньковий ліхтарик MX511S', short: 'Ліхтарик', img: 'img/gift-flashlight.webp' },
+    bulb: { name: 'лампа E27 з акумулятором', short: 'Лампа E27', img: 'img/gift-bulb.webp' }
+  };
 
-  function selectedKey() {
-    const checked = document.querySelector('input[name="variant"]:checked');
-    return checked && VARIANTS[checked.value] ? checked.value : 'AT-888';
-  }
+  const state = { key: 'AT-888', addon: null };
 
-  function selectedGift() {
-    const checked = document.querySelector('input[name="gift"]:checked');
-    return checked && GIFTS[checked.value] ? GIFTS[checked.value] : null;
+  const $ = function (id) { return document.getElementById(id); };
+  const bundle = $('bundle');
+  const build = $('bundleBuild');
+  const done = $('bundleDone');
+  const slotMainImg = $('slotMainImg');
+  const slotMainName = $('slotMainName');
+  const slotAddon = $('slotAddon');
+  const picker = $('picker');
+  const bar = $('bundleBar');
+  const progress = $('bundleProgress');
+  const priceEl = $('bundlePrice');
+  const form = $('orderForm');
+  const submitBtn = $('submitBtn');
+  const formNote = $('formNote');
+  const confetti = $('confetti');
+  const stickyBuy = $('stickyBuy');
+  const orderSection = $('order');
+
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function totalPrice() {
+    return VARIANTS[state.key].price + (state.addon ? ADDON_PRICE : 0);
   }
 
   function productName() {
-    const name = VARIANTS[selectedKey()].product;
-    const gift = selectedGift();
-    return gift ? name + ' + Доповнення: ' + gift : name;
+    const name = VARIANTS[state.key].product;
+    return state.addon ? name + ' + Доповнення: ' + ADDONS[state.addon].name : name;
   }
 
-  function totalPrice() {
-    return VARIANTS[selectedKey()].price + (selectedGift() ? ADDON_PRICE : 0);
+  function bumpPrice() {
+    priceEl.classList.remove('bump');
+    void priceEl.offsetWidth; // перезапуск анімації
+    priceEl.classList.add('bump');
   }
 
-  function renderVariant() {
-    const key = selectedKey();
-    const v = VARIANTS[key];
-    const total = totalPrice();
-    if (orderPrice) orderPrice.innerHTML = total + '<span> грн</span>';
-    if (stickyModel) stickyModel.textContent = selectedGift() ? key + ' + доповнення' : key;
-    if (stickyPrice) stickyPrice.textContent = total + ' грн';
-    document.querySelectorAll('.variant input, .gift input, .addon-none input').forEach(function (r) {
-      const label = r.closest('label');
-      if (label) label.classList.toggle('is-checked', r.checked);
+  function render() {
+    const v = VARIANTS[state.key];
+    slotMainImg.src = v.img;
+    slotMainName.textContent = state.key;
+
+    if (state.addon) {
+      const a = ADDONS[state.addon];
+      slotAddon.className = 'slot slot-filled slot-opened';
+      slotAddon.innerHTML = '<img src="' + a.img + '" alt=""><b>' + a.short + '</b><small>змінити</small>';
+      bar.style.width = '100%';
+      progress.textContent = 'Набір 2/2 · зібрано! 🎉';
+    } else {
+      slotAddon.className = 'slot slot-empty';
+      slotAddon.innerHTML = '<span class="slot-q">?</span><b>Додати</b><small>+' + ADDON_PRICE + ' грн, за бажанням</small>';
+      bar.style.width = '50%';
+      progress.textContent = 'Набір 1/2 · додай ще одну річ або бери як є';
+    }
+    priceEl.textContent = totalPrice() + ' грн';
+    picker.querySelectorAll('[data-addon]').forEach(function (b) {
+      b.classList.toggle('is-picked', b.getAttribute('data-addon') === (state.addon || 'none'));
     });
   }
 
-  function pickVariant(key) {
-    radios.forEach(function (r) { r.checked = (r.value === key); });
-    renderVariant();
+  function burst(count) {
+    if (reduceMotion || !confetti) return;
+    const colors = ['#23d75f', '#a9ff36', '#ffd23f', '#ffffff', '#5ce1ff'];
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('i');
+      p.style.left = (35 + Math.random() * 30) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.setProperty('--dx', (Math.random() * 360 - 180) + 'px');
+      p.style.setProperty('--dy', (Math.random() * -260 - 140) + 'px');
+      p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
+      p.style.animationDelay = (Math.random() * 0.12) + 's';
+      confetti.appendChild(p);
+      setTimeout(function () { p.remove(); }, 1600);
+    }
   }
 
-  document.querySelectorAll('input[name="variant"], input[name="gift"]').forEach(function (r) {
-    r.addEventListener('change', renderVariant);
+  function track(event, params) {
+    if (typeof window.wgpTrack === 'function') window.wgpTrack(event, params);
+  }
+
+  function productParams() {
+    return {
+      content_name: state.key, content_ids: [state.key], content_type: 'product',
+      value: totalPrice(), currency: 'UAH'
+    };
+  }
+
+  function openBundle(key) {
+    state.key = VARIANTS[key] ? key : 'AT-888';
+    state.addon = null;
+    picker.hidden = true;
+    slotAddon.setAttribute('aria-expanded', 'false');
+    build.hidden = false;
+    done.hidden = true;
+    showNote('Оплата при отриманні. Передзвонимо й підтвердимо.', null);
+    render();
+    bundle.hidden = false;
+    document.body.classList.add('no-scroll');
+    requestAnimationFrame(function () { bundle.classList.add('open'); });
+    track('InitiateCheckout', productParams());
+  }
+
+  function closeBundle() {
+    bundle.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+    setTimeout(function () { bundle.hidden = true; }, reduceMotion ? 0 : 220);
+  }
+
+  document.querySelectorAll('[data-buy]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openBundle(btn.getAttribute('data-buy')); });
   });
 
-  document.querySelectorAll('[data-pick]').forEach(function (btn) {
+  bundle.querySelectorAll('[data-close]').forEach(function (el) {
+    el.addEventListener('click', closeBundle);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !bundle.hidden) closeBundle();
+  });
+
+  slotAddon.addEventListener('click', function () {
+    picker.hidden = !picker.hidden;
+    slotAddon.setAttribute('aria-expanded', String(!picker.hidden));
+    if (!picker.hidden) picker.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+  });
+
+  picker.querySelectorAll('[data-addon]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      pickVariant(btn.getAttribute('data-pick'));
-      if (orderSection) orderSection.scrollIntoView({ behavior: 'smooth' });
+      const val = btn.getAttribute('data-addon');
+      const had = state.addon;
+      state.addon = ADDONS[val] ? val : null;
+      picker.hidden = true;
+      slotAddon.setAttribute('aria-expanded', 'false');
+      render();
+      if (state.addon !== had) bumpPrice();
+      if (state.addon && !had) burst(36);
     });
   });
 
   function showNote(text, type) {
-    if (!formNote) return;
     formNote.textContent = text;
     formNote.classList.remove('error', 'success');
     if (type) formNote.classList.add(type);
@@ -101,111 +183,60 @@
     return v;
   }
 
-  function isValidPhone(phone) {
-    return /^\+380\d{9}$/.test(phone);
-  }
-
   function validate(data) {
-    if (!data.name || data.name.length < 2) {
-      return 'Вкажіть ім’я (мінімум 2 символи)';
-    }
-    if (!isValidPhone(normalizePhone(data.phone))) {
-      return 'Вкажіть телефон у форматі +380XXXXXXXXX';
-    }
+    if (!data.name || data.name.length < 2) return 'Вкажіть ім’я (мінімум 2 символи)';
+    if (!/^\+380\d{9}$/.test(normalizePhone(data.phone))) return 'Вкажіть телефон у форматі +380XXXXXXXXX';
     return null;
   }
 
   async function submitOrder(data) {
-    const v = VARIANTS[selectedKey()];
-
     const payload = {
       product: productName(),
-      price: v.price,
+      price: VARIANTS[state.key].price,
       name: data.name,
       phone: normalizePhone(data.phone)
     };
-
     const res = await fetch(MAKE_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+  }
 
-    if (!res.ok) {
-      throw new Error('HTTP ' + res.status);
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const data = { name: $('name').value.trim(), phone: $('phone').value.trim() };
+    const error = validate(data);
+    if (error) { showNote(error, 'error'); return; }
+
+    submitBtn.disabled = true;
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = 'Відправляємо...';
+    showNote('Обробка замовлення…', null);
+
+    try {
+      await submitOrder(data);
+      track('Lead', productParams());
+      $('doneText').textContent = productName().replace('Сонячна станція ', '') + ' · ' + totalPrice() +
+        ' грн при отриманні. Ми зателефонуємо, щоб підтвердити замовлення.';
+      form.reset();
+      build.hidden = true;
+      done.hidden = false;
+      burst(60);
+    } catch (err) {
+      console.error('[AT-888] Помилка:', err.message);
+      showNote('Помилка відправки. Спробуйте ще раз.', 'error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalText;
     }
-  }
-
-  function track(event, params) {
-    if (typeof window.wgpTrack === 'function') window.wgpTrack(event, params);
-  }
-
-  function productParams() {
-    const key = selectedKey();
-    return {
-      content_name: key, content_ids: [key], content_type: 'product',
-      value: totalPrice(), currency: 'UAH'
-    };
-  }
-
-  if (form) {
-    let checkoutTracked = false;
-    form.addEventListener('focusin', function () {
-      if (checkoutTracked) return;
-      checkoutTracked = true;
-      track('InitiateCheckout', productParams());
-    });
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-
-      const data = {
-        name: document.getElementById('name').value.trim(),
-        phone: document.getElementById('phone').value.trim()
-      };
-
-      const error = validate(data);
-      if (error) {
-        showNote(error, 'error');
-        return;
-      }
-
-      submitBtn.disabled = true;
-      const originalText = submitBtn.innerHTML;
-      submitBtn.innerHTML = 'Відправляємо...';
-      showNote('Обробка замовлення…', null);
-
-      try {
-        await submitOrder(data);
-        track('Lead', productParams());
-        showNote('Дякуємо! Ми зателефонуємо, щоб підтвердити замовлення.', 'success');
-        form.reset();
-        renderVariant();
-        submitBtn.innerHTML = 'Замовлення прийнято ✓';
-        setTimeout(function () {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalText;
-        }, 3000);
-      } catch (err) {
-        console.error('[AT-888] Помилка:', err.message);
-        showNote('Помилка відправки. Спробуйте ще раз.', 'error');
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-      }
-    });
-  }
+  });
 
   if (stickyBuy && orderSection && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          stickyBuy.classList.toggle('hidden', entry.isIntersecting);
-        });
-      },
-      { threshold: 0.15 }
-    );
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { stickyBuy.classList.toggle('hidden', entry.isIntersecting); });
+    }, { threshold: 0.15 });
     observer.observe(orderSection);
   }
-
-  renderVariant();
 })();

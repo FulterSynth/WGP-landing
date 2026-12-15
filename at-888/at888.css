@@ -2,88 +2,6 @@
    AT-888 — доповнення до ../style.css (спільний стиль з WGP)
    ========================================================= */
 
-/* ===== VARIANT PICKER (форма) ===== */
-.variant-list {
-  display: grid;
-  gap: 9px;
-  margin: 4px 0 14px;
-}
-.variant {
-  position: relative;
-  display: grid;
-  grid-template-columns: 22px 56px 1fr auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border: 1.5px solid rgba(255, 255, 255, .14);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, .04);
-  cursor: pointer;
-  transition: border-color .16s ease, background .16s ease;
-}
-.variant input {
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  accent-color: #23d75f;
-}
-.variant img {
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  object-fit: cover;
-  background: #fff;
-}
-.variant-text b {
-  display: block;
-  font-size: 15px;
-  color: #fff;
-}
-.variant-text em {
-  display: inline-block;
-  white-space: nowrap;
-  margin-top: 4px;
-  font-style: normal;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  font-weight: 900;
-  color: #07110d;
-  background: linear-gradient(90deg, var(--green), var(--green2));
-  border-radius: 999px;
-  padding: 3px 7px;
-}
-.variant-text small {
-  display: block;
-  margin-top: 3px;
-  font-size: 11.5px;
-  line-height: 1.3;
-  color: #9eaaa3;
-}
-.variant-price {
-  font-weight: 950;
-  font-size: 15px;
-  color: #fff;
-  text-align: right;
-  white-space: nowrap;
-}
-.variant-price small {
-  display: block;
-  font-size: 11px;
-  font-weight: 800;
-  color: #8dffad;
-}
-.variant:has(input:checked) {
-  border-color: #31d968;
-  background: rgba(49, 217, 104, .1);
-}
-.variant.is-checked {
-  border-color: #31d968;
-  background: rgba(49, 217, 104, .1);
-}
-
-.note { margin-top: 12px; }
-
 /* ===== КОРОТКИЙ БЛОК «ЧОМУ БЕРУТЬ» ===== */
 .quick h2 { margin-bottom: 14px; }
 .quick-list {
@@ -101,117 +19,140 @@
 .quick-list b { display: block; font-size: 14px; line-height: 1.2; margin-bottom: 4px; }
 .quick-list small { display: block; font-size: 12px; line-height: 1.35; color: var(--muted); }
 
-/* ===== ЗБЕРИ СВОЮ АКЦІЮ ===== */
-.order-lead {
-  font-size: 14px;
-  color: #c9d6cf;
-  margin: 0 0 16px;
-}
-.step-title {
-  display: flex;
+/* ===== ВИБІР КОМПЛЕКТУ ===== */
+.order-lead { font-size: 14px; color: #c9d6cf; margin: 0 0 16px; }
+.buy-card {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 12px;
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 950;
-  text-transform: uppercase;
-  letter-spacing: .06em;
-  color: #fff;
-  margin: 4px 0 9px;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1.5px solid rgba(255, 255, 255, .14);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .04);
 }
-.step-title span {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
+.buy-card img { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; background: #fff; }
+.buy-card-text b { display: block; font-size: 16px; color: #fff; }
+.buy-card-text em {
+  font-style: normal; font-size: 9.5px; font-weight: 900; text-transform: uppercase;
+  color: #07110d; background: linear-gradient(90deg, var(--green), var(--green2));
+  border-radius: 999px; padding: 2px 6px; vertical-align: 2px;
+}
+.buy-card-text small { display: block; font-size: 11.5px; color: #9eaaa3; margin: 3px 0 5px; line-height: 1.3; }
+.buy-card-price { font-size: 18px; font-weight: 950; color: #8dffad; }
+.buy-btn, .sticky-btn, .cta-btn {
+  border: 0; cursor: pointer; font-family: inherit;
   background: linear-gradient(90deg, var(--green), var(--green2));
-  color: #07110d;
-  font-size: 12px;
+  color: #07110d; font-weight: 950;
 }
-.step-title small {
-  margin-left: auto;
-  color: #8dffad;
-  font-size: 12px;
-}
+.buy-btn { padding: 14px 16px; border-radius: 14px; font-size: 15px; box-shadow: 0 8px 20px rgba(35, 215, 95, .25); }
+.sticky-btn { padding: 13px 18px; border-radius: 13px; font-size: 14px; }
+.cta-btn { text-align: left; }
+.order .order-points { margin-top: 14px; }
 
-.gift-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 16px;
-}
-.gift {
+/* ===== ВІКНО НАБОРУ ===== */
+body.no-scroll { overflow: hidden; }
+.bundle { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+.bundle[hidden] { display: none; }
+.bundle-backdrop { position: absolute; inset: 0; background: rgba(3, 8, 6, .7); opacity: 0; transition: opacity .2s ease; }
+.bundle-sheet {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  border: 1.5px solid rgba(255, 255, 255, .14);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, .04);
-  padding: 7px 7px 10px;
-  cursor: pointer;
-  transition: border-color .16s ease, background .16s ease;
-}
-.gift input {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: #23d75f;
-  z-index: 1;
-}
-.gift img {
   width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 11px;
-  background: #fff;
-  margin-bottom: 7px;
+  max-width: 480px;
+  max-height: 94vh;
+  overflow-y: auto;
+  background: radial-gradient(circle at 50% 0%, #17432d 0%, #08130f 55%);
+  color: #fff;
+  border-radius: 24px 24px 0 0;
+  padding: 22px 18px calc(22px + env(safe-area-inset-bottom));
+  transform: translateY(40px);
+  opacity: 0;
+  transition: transform .22s ease, opacity .22s ease;
 }
-.gift b { font-size: 12.5px; line-height: 1.2; color: #fff; }
-.gift small { font-size: 10.5px; line-height: 1.3; color: #9eaaa3; margin-top: 3px; }
-.gift-tag {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  font-size: 10px;
-  font-weight: 950;
-  color: #07110d;
+.bundle.open .bundle-backdrop { opacity: 1; }
+.bundle.open .bundle-sheet { transform: none; opacity: 1; }
+.bundle-close {
+  position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1);
+  color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+}
+.bundle-kicker { font-size: 12px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase; color: #8dffad; }
+.bundle h2 { color: #fff; margin: 6px 0 12px; }
+
+.bundle-progress { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.bundle-progress-bar {
+  width: 50%; height: 100%; border-radius: inherit;
   background: linear-gradient(90deg, var(--green), var(--green2));
-  border-radius: 999px;
-  padding: 3px 6px;
+  transition: width .4s cubic-bezier(.3, 1.4, .5, 1);
 }
-.gift.is-checked,
-.gift:has(input:checked) {
-  border-color: #31d968;
-  background: rgba(49, 217, 104, .1);
-}
+.bundle-progress-label { font-size: 12px; font-weight: 800; color: #c9d6cf; margin: 7px 0 14px; }
 
-.total-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
+.slots { display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; gap: 6px; }
+.slot {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  min-height: 168px; padding: 10px 8px; border-radius: 18px;
+  font-family: inherit; color: #fff;
 }
-.total-row > span { font-size: 13px; color: #c9d6cf; font-weight: 800; }
-.total-row .order-price { margin: 0; }
+.slot img { width: 100%; aspect-ratio: 1; max-width: 120px; object-fit: cover; border-radius: 12px; background: #fff; margin-bottom: 7px; }
+.slot b { font-size: 14px; }
+.slot small { font-size: 11px; color: #9eaaa3; margin-top: 2px; }
+.slot-filled { border: 2px solid #31d968; background: rgba(49, 217, 104, .12); }
+.slot-empty {
+  justify-content: center; cursor: pointer;
+  border: 2px dashed rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .03);
+  animation: slotPulse 1.6s ease-in-out infinite;
+}
+.slot-empty .slot-q {
+  width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 8px;
+  font-size: 30px; font-weight: 950; color: #07110d;
+  background: linear-gradient(135deg, #ffd23f, #a9ff36);
+  box-shadow: 0 0 0 6px rgba(255, 210, 63, .15);
+}
+.slot-opened { cursor: pointer; animation: slotPop .45s cubic-bezier(.3, 1.6, .5, 1); }
+.slot-plus { text-align: center; font-size: 26px; font-weight: 950; color: #8dffad; }
+@keyframes slotPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); border-color: #ffd23f; } }
+@keyframes slotPop { 0% { transform: scale(.6) rotate(-6deg); } 100% { transform: none; } }
 
-.addon-none {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 12px;
-  margin-bottom: 8px;
-  border: 1.5px solid rgba(255, 255, 255, .14);
+.picker { margin-top: 12px; padding: 12px; border-radius: 18px; background: rgba(255, 255, 255, .06); animation: slotPop .3s ease; }
+.picker-title { font-size: 12px; font-weight: 900; color: #c9d6cf; margin-bottom: 9px; }
+.picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.pick, .pick-none {
+  font-family: inherit; cursor: pointer; color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, .15); background: rgba(255, 255, 255, .04);
   border-radius: 14px;
-  background: rgba(255, 255, 255, .04);
-  color: #e2eee7;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
 }
-.addon-none input { width: 18px; height: 18px; margin: 0; accent-color: #23d75f; }
-.addon-none.is-checked,
-.addon-none:has(input:checked) { border-color: #31d968; background: rgba(49, 217, 104, .1); }
+.pick { display: flex; flex-direction: column; padding: 6px 6px 9px; text-align: left; }
+.pick img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #fff; margin-bottom: 6px; }
+.pick b { font-size: 12px; line-height: 1.2; }
+.pick small { font-size: 10px; color: #9eaaa3; margin-top: 2px; line-height: 1.25; }
+.pick-none { width: 100%; margin-top: 8px; padding: 11px; font-size: 13px; font-weight: 800; }
+.pick.is-picked, .pick-none.is-picked { border-color: #31d968; background: rgba(49, 217, 104, .12); }
+
+.bundle-total { display: flex; align-items: baseline; justify-content: space-between; margin: 16px 0 12px; }
+.bundle-total span { font-size: 13px; font-weight: 800; color: #c9d6cf; }
+.bundle-total b { font-size: 40px; font-weight: 950; letter-spacing: -1.6px; color: #8dffad; display: inline-block; }
+.bundle-total b.bump { animation: bump .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes bump { 0% { transform: scale(1.25); color: #ffd23f; } 100% { transform: none; } }
+
+.bundle-done { text-align: center; padding: 26px 4px 6px; }
+.done-icon { font-size: 64px; animation: slotPop .5s cubic-bezier(.3, 1.6, .5, 1); }
+.bundle-done p { color: #c9d6cf; font-size: 14px; line-height: 1.5; }
+.bundle-done .cta { border: 0; cursor: pointer; font-family: inherit; }
+
+/* ===== КОНФЕТІ ===== */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.confetti i {
+  position: absolute; top: 55%; width: 9px; height: 14px; border-radius: 2px;
+  animation: confetti 1.3s cubic-bezier(.2, .7, .4, 1) forwards;
+}
+@keyframes confetti {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 420px)) rotate(var(--rot)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot-empty, .slot-opened, .picker, .done-icon, .bundle-total b.bump { animation: none; }
+  .bundle-sheet, .bundle-backdrop, .bundle-progress-bar { transition: none; }
+}

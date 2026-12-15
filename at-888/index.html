@@ -45,13 +45,13 @@
           <div class="price">1490<small> грн</small></div>
         </div>
         <div class="cod-badge">
-          <span>🎁 + будь-що<br>за 200 грн</span>
+          <span>🎁 Збери<br>свою акцію</span>
         </div>
       </div>
 
-      <a href="#order" class="cta cta-main">
-        Хочу світло вдома <span>→</span>
-      </a>
+      <button type="button" class="cta cta-main cta-btn" data-buy="AT-888">
+        Купити <span>→</span>
+      </button>
       <p class="microcopy">
         Без передоплати · Огляд на пошті · Відправка 1–3 дні
       </p>
@@ -71,84 +71,38 @@
       </figure>
     </section>
 
-    <!-- ===== ORDER: ЗБЕРИ СВОЮ АКЦІЮ ===== -->
+    <!-- ===== ВИБІР КОМПЛЕКТУ ===== -->
     <section id="order" class="order section-pad">
-      <div class="order-badge">🎁 Збери свою акцію</div>
-      <h2>Обери комплект і додай що хочеш</h2>
-      <p class="order-lead">Будь-яке доповнення до комплекту — за однакові +200 грн.</p>
+      <div class="order-badge">🎁 Після «Купити» — збери свою акцію</div>
+      <h2>Обери свій комплект</h2>
+      <p class="order-lead">Оплата при отриманні. Після кнопки зможеш додати в набір ще одну річ.</p>
 
-      <div class="step-title"><span>1</span> Комплект</div>
-      <div class="variant-list" role="radiogroup" aria-label="Оберіть модель">
-        <label class="variant">
-          <input type="radio" name="variant" value="AT-888" checked>
-          <img src="img/at888-1.webp" alt="" loading="lazy" width="64" height="64">
-          <span class="variant-text">
-            <b>AT-888</b>
-            <small>3 лампочки, ліхтар, 4500 мА·год</small>
-          </span>
-          <span class="variant-price">1490 грн</span>
-        </label>
-        <label class="variant">
-          <input type="radio" name="variant" value="AT-9022">
-          <img src="img/at9022-1.webp" alt="" loading="lazy" width="64" height="64">
-          <span class="variant-text">
-            <b>AT-9022</b>
-            <em>світить довше</em>
-            <small>3 лампочки, прожектор, 9000 мА·год, 2 USB</small>
-          </span>
-          <span class="variant-price">1690 грн<small>+200 грн</small></span>
-        </label>
+      <div class="buy-card">
+        <img src="img/at888-1.webp" alt="Комплект AT-888" loading="lazy" width="96" height="96">
+        <div class="buy-card-text">
+          <b>AT-888</b>
+          <small>3 лампочки, ліхтар, 4500 мА·год</small>
+          <span class="buy-card-price">1490 грн</span>
+        </div>
+        <button type="button" class="buy-btn" data-buy="AT-888">Купити</button>
       </div>
 
-      <div class="step-title"><span>2</span> Доповнення <small>будь-яке +200 грн</small></div>
-      <label class="addon-none">
-        <input type="radio" name="gift" value="none" checked>
-        <span>Тільки комплект, без доповнення</span>
-      </label>
-      <div class="gift-list" role="radiogroup" aria-label="Оберіть доповнення">
-        <label class="gift">
-          <input type="radio" name="gift" value="garland">
-          <img src="img/gift-garland.webp" alt="" loading="lazy" width="120" height="120">
-          <b>USB-гірлянда 3 м</b>
-          <small>Живиться від USB комплекту</small>
-          <span class="gift-tag">+200</span>
-        </label>
-        <label class="gift">
-          <input type="radio" name="gift" value="flashlight">
-          <img src="img/gift-flashlight.webp" alt="" loading="lazy" width="120" height="120">
-          <b>Кишеньковий ліхтарик</b>
-          <small>Акумуляторний, у кейсі</small>
-          <span class="gift-tag">+200</span>
-        </label>
-        <label class="gift">
-          <input type="radio" name="gift" value="bulb">
-          <img src="img/gift-bulb.webp" alt="" loading="lazy" width="120" height="120">
-          <b>Лампа E27 з батареєю</b>
-          <small>Світить у люстрі при відключенні</small>
-          <span class="gift-tag">+200</span>
-        </label>
+      <div class="buy-card">
+        <img src="img/at9022-1.webp" alt="Комплект AT-9022" loading="lazy" width="96" height="96">
+        <div class="buy-card-text">
+          <b>AT-9022 <em>світить довше</em></b>
+          <small>3 лампочки, прожектор, 9000 мА·год, 2 USB</small>
+          <span class="buy-card-price">1690 грн</span>
+        </div>
+        <button type="button" class="buy-btn" data-buy="AT-9022">Купити</button>
       </div>
 
-      <div class="total-row">
-        <span>До сплати на пошті</span>
-        <div class="order-price" id="orderPrice">1490<span> грн</span></div>
+      <div class="order-points">
+        <span>✓ Без передоплати</span>
+        <span>✓ Огляд на пошті</span>
+        <span>✓ Відправка 1–3 дні</span>
+        <span>✓ Передзвонимо й підтвердимо</span>
       </div>
-
-      <form class="order-form" id="orderForm" novalidate>
-        <label for="name">Ваше ім'я</label>
-        <input type="text" id="name" name="name" placeholder="Іван" autocomplete="name" required>
-
-        <label for="phone">Телефон</label>
-        <input type="tel" id="phone" name="phone" placeholder="+380 __ ___ __ __" autocomplete="tel" inputmode="tel" required>
-
-        <button type="submit" id="submitBtn">
-          Забрати акцію <span>→</span>
-        </button>
-
-        <p class="form-note" id="formNote">
-          Передзвонимо й підтвердимо. Без передоплати.
-        </p>
-      </form>
     </section>
 
     <!-- ===== FAQ ===== -->
@@ -176,11 +130,95 @@
 
   <div class="sticky-buy" id="stickyBuy">
     <div>
-      <small id="stickyModel">AT-888</small>
-      <b id="stickyPrice">1490 грн</b>
+      <small>AT-888</small>
+      <b>1490 грн</b>
     </div>
-    <a href="#order">Замовити</a>
+    <button type="button" class="sticky-btn" data-buy="AT-888">Купити</button>
   </div>
+
+  <!-- ===== ВІКНО «ЗБЕРИ СВОЮ АКЦІЮ» ===== -->
+  <div class="bundle" id="bundle" hidden>
+    <div class="bundle-backdrop" data-close></div>
+    <div class="bundle-sheet" role="dialog" aria-modal="true" aria-labelledby="bundleTitle">
+      <button type="button" class="bundle-close" data-close aria-label="Закрити">×</button>
+
+      <div id="bundleBuild">
+        <div class="bundle-kicker">🎁 Збери свою акцію</div>
+        <h2 id="bundleTitle">Твій набір</h2>
+
+        <div class="bundle-progress" aria-hidden="true">
+          <div class="bundle-progress-bar" id="bundleBar"></div>
+        </div>
+        <div class="bundle-progress-label" id="bundleProgress">Набір 1/2 · додай ще одну річ або бери як є</div>
+
+        <div class="slots">
+          <div class="slot slot-filled" id="slotMain">
+            <img id="slotMainImg" src="img/at888-1.webp" alt="">
+            <b id="slotMainName">AT-888</b>
+            <small>комплект світла</small>
+          </div>
+          <div class="slot-plus">+</div>
+          <button type="button" class="slot slot-empty" id="slotAddon" aria-expanded="false">
+            <span class="slot-q">?</span>
+            <b>Додати</b>
+            <small>натисни й обери</small>
+          </button>
+        </div>
+
+        <div class="picker" id="picker" hidden>
+          <div class="picker-title">Обери, що покласти в набір · будь-що за +200 грн</div>
+          <div class="picker-grid">
+            <button type="button" class="pick" data-addon="garland">
+              <img src="img/gift-garland.webp" alt="" loading="lazy">
+              <b>USB-гірлянда 3 м</b>
+              <small>світить від USB комплекту</small>
+            </button>
+            <button type="button" class="pick" data-addon="flashlight">
+              <img src="img/gift-flashlight.webp" alt="" loading="lazy">
+              <b>Кишеньковий ліхтарик</b>
+              <small>акумуляторний, у кейсі</small>
+            </button>
+            <button type="button" class="pick" data-addon="bulb">
+              <img src="img/gift-bulb.webp" alt="" loading="lazy">
+              <b>Лампа E27 з батареєю</b>
+              <small>світить у люстрі</small>
+            </button>
+          </div>
+          <button type="button" class="pick-none" data-addon="none">Без доповнення</button>
+        </div>
+
+        <div class="bundle-total">
+          <span>Ціна набору</span>
+          <b id="bundlePrice">1490 грн</b>
+        </div>
+
+        <form class="order-form" id="orderForm" novalidate>
+          <label for="name">Ваше ім'я</label>
+          <input type="text" id="name" name="name" placeholder="Іван" autocomplete="name" required>
+
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="+380 __ ___ __ __" autocomplete="tel" inputmode="tel" required>
+
+          <button type="submit" id="submitBtn">
+            Забрати набір <span>→</span>
+          </button>
+
+          <p class="form-note" id="formNote">
+            Оплата при отриманні. Передзвонимо й підтвердимо.
+          </p>
+        </form>
+      </div>
+
+      <div class="bundle-done" id="bundleDone" hidden>
+        <div class="done-icon">🎉</div>
+        <h2>Набір зібрано!</h2>
+        <p id="doneText">Ми зателефонуємо, щоб підтвердити замовлення.</p>
+        <button type="button" class="cta cta-main" data-close>Супер <span>✓</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
 
   <script src="script.js"></script>
 </body>
