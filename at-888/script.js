@@ -106,7 +106,26 @@
     }
   }
 
+  function track(event, params) {
+    if (typeof window.wgpTrack === 'function') window.wgpTrack(event, params);
+  }
+
+  function productParams() {
+    const key = selectedKey();
+    return {
+      content_name: key, content_ids: [key], content_type: 'product',
+      value: VARIANTS[key].price, currency: 'UAH'
+    };
+  }
+
   if (form) {
+    let checkoutTracked = false;
+    form.addEventListener('focusin', function () {
+      if (checkoutTracked) return;
+      checkoutTracked = true;
+      track('InitiateCheckout', productParams());
+    });
+
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
 
@@ -128,6 +147,7 @@
 
       try {
         await submitOrder(data);
+        track('Lead', productParams());
         showNote('Дякуємо! Ми зателефонуємо, щоб підтвердити замовлення.', 'success');
         form.reset();
         renderVariant();
