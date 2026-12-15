@@ -3,8 +3,9 @@
    Сценарій Make «WGP» визначає товар у LP-CRM за назвою:
    назва містить "AT-9022" → product_id 8, "AT-888" → product_id 7,
    інакше → 5 (WGP). Ціна береться з поля price.
-   Подарунок («Збери свою акцію») додається до назви:
-   "... + Подарунок: <назва>". Make додає другий товар за 0 грн:
+   «Збери свою акцію»: доповнення додається до назви
+   "... + Доповнення: <назва>", а price лишається ціною комплекту.
+   Make додає другий товар за ADDON_PRICE (200 грн):
    "гірлянд" → 9, "ліхтарик" → 10, "лампа E27" → 11.
    ========================================================= */
 
@@ -17,6 +18,8 @@
     'AT-888': { product: 'Сонячна станція AT-888', price: 1490 },
     'AT-9022': { product: 'Сонячна станція AT-9022', price: 1690 }
   };
+
+  const ADDON_PRICE = 200; // має збігатися з ціною доповнення в сценарії Make
 
   const GIFTS = {
     garland: 'USB-гірлянда «Роса» 3 м',
@@ -47,16 +50,21 @@
   function productName() {
     const name = VARIANTS[selectedKey()].product;
     const gift = selectedGift();
-    return gift ? name + ' + Подарунок: ' + gift : name;
+    return gift ? name + ' + Доповнення: ' + gift : name;
+  }
+
+  function totalPrice() {
+    return VARIANTS[selectedKey()].price + (selectedGift() ? ADDON_PRICE : 0);
   }
 
   function renderVariant() {
     const key = selectedKey();
     const v = VARIANTS[key];
-    if (orderPrice) orderPrice.innerHTML = v.price + '<span> грн</span>';
-    if (stickyModel) stickyModel.textContent = key + ' + 🎁';
-    if (stickyPrice) stickyPrice.textContent = v.price + ' грн';
-    document.querySelectorAll('.variant input, .gift input').forEach(function (r) {
+    const total = totalPrice();
+    if (orderPrice) orderPrice.innerHTML = total + '<span> грн</span>';
+    if (stickyModel) stickyModel.textContent = selectedGift() ? key + ' + доповнення' : key;
+    if (stickyPrice) stickyPrice.textContent = total + ' грн';
+    document.querySelectorAll('.variant input, .gift input, .addon-none input').forEach(function (r) {
       const label = r.closest('label');
       if (label) label.classList.toggle('is-checked', r.checked);
     });
@@ -136,7 +144,7 @@
     const key = selectedKey();
     return {
       content_name: key, content_ids: [key], content_type: 'product',
-      value: VARIANTS[key].price, currency: 'UAH'
+      value: totalPrice(), currency: 'UAH'
     };
   }
 
