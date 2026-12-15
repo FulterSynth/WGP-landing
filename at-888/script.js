@@ -3,6 +3,9 @@
    Сценарій Make «WGP» визначає товар у LP-CRM за назвою:
    назва містить "AT-9022" → product_id 8, "AT-888" → product_id 7,
    інакше → 5 (WGP). Ціна береться з поля price.
+   Подарунок («Збери свою акцію») додається до назви:
+   "... + Подарунок: <назва>". Make додає другий товар за 0 грн:
+   "гірлянд" → 9, "ліхтарик" → 10, "лампа E27" → 11.
    ========================================================= */
 
 (function () {
@@ -13,6 +16,12 @@
   const VARIANTS = {
     'AT-888': { product: 'Сонячна станція AT-888', price: 1490 },
     'AT-9022': { product: 'Сонячна станція AT-9022', price: 1690 }
+  };
+
+  const GIFTS = {
+    garland: 'USB-гірлянда «Роса» 3 м',
+    flashlight: 'кишеньковий ліхтарик MX511S',
+    bulb: 'лампа E27 з акумулятором'
   };
 
   const form = document.getElementById('orderForm');
@@ -30,14 +39,25 @@
     return checked && VARIANTS[checked.value] ? checked.value : 'AT-888';
   }
 
+  function selectedGift() {
+    const checked = document.querySelector('input[name="gift"]:checked');
+    return checked && GIFTS[checked.value] ? GIFTS[checked.value] : null;
+  }
+
+  function productName() {
+    const name = VARIANTS[selectedKey()].product;
+    const gift = selectedGift();
+    return gift ? name + ' + Подарунок: ' + gift : name;
+  }
+
   function renderVariant() {
     const key = selectedKey();
     const v = VARIANTS[key];
     if (orderPrice) orderPrice.innerHTML = v.price + '<span> грн</span>';
-    if (stickyModel) stickyModel.textContent = key;
+    if (stickyModel) stickyModel.textContent = key + ' + 🎁';
     if (stickyPrice) stickyPrice.textContent = v.price + ' грн';
-    radios.forEach(function (r) {
-      const label = r.closest('.variant');
+    document.querySelectorAll('.variant input, .gift input').forEach(function (r) {
+      const label = r.closest('label');
       if (label) label.classList.toggle('is-checked', r.checked);
     });
   }
@@ -47,7 +67,9 @@
     renderVariant();
   }
 
-  radios.forEach(function (r) { r.addEventListener('change', renderVariant); });
+  document.querySelectorAll('input[name="variant"], input[name="gift"]').forEach(function (r) {
+    r.addEventListener('change', renderVariant);
+  });
 
   document.querySelectorAll('[data-pick]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -89,7 +111,7 @@
     const v = VARIANTS[selectedKey()];
 
     const payload = {
-      product: v.product,
+      product: productName(),
       price: v.price,
       name: data.name,
       phone: normalizePhone(data.phone)
