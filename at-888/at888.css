@@ -278,3 +278,55 @@ body.no-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .cta-big, .buy-btn, .sticky-btn { animation: none; }
 }
+
+/* ===== Верхня кнопка веде до вибору комплекту ===== */
+a.cta-scroll { text-decoration: none; }
+#order { scroll-margin-top: 8px; }
+
+/* ===== AT-9022: найвигідніша пропозиція ===== */
+.buy-card-best {
+  position: relative;
+  margin-top: 22px;
+  padding: 28px 14px 14px;
+  border: 3px solid #ffd23f;
+  background: linear-gradient(160deg, rgba(255, 210, 63, .16), rgba(49, 217, 104, .1) 60%, rgba(255, 255, 255, .03));
+  box-shadow: 0 0 0 4px rgba(255, 210, 63, .14), 0 14px 34px rgba(255, 210, 63, .18);
+}
+.best-ribbon {
+  position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 6px 14px; border-radius: 999px;
+  background: linear-gradient(90deg, #ffb020, #ffd23f);
+  color: #1a1203; font-size: 15px; font-weight: 950;
+  box-shadow: 0 6px 16px rgba(255, 176, 32, .4);
+}
+.best-perks {
+  grid-column: 1 / -1;
+  list-style: none; margin: 2px 0 0; padding: 0;
+  display: grid; gap: 6px;
+}
+.best-perks li { font-size: 16px; line-height: 1.35; color: #fff; }
+.best-perks b { color: #ffd23f; }
+.best-deal {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 10px; border-radius: 14px;
+  background: rgba(255, 210, 63, .14);
+  border: 1.5px dashed rgba(255, 210, 63, .6);
+  font-size: 17px; font-weight: 800; color: #fff;
+}
+.best-deal b { color: #ffd23f; font-size: 20px; }
+.buy-btn-best {
+  background: linear-gradient(90deg, #ffb020, #ffd23f);
+  color: #1a1203;
+  border: 2px solid #e09a00;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .buy-btn-best { animation: bestGlow 2.2s ease-in-out infinite; }
+}
+@keyframes bestGlow {
+  0%, 100% { box-shadow: 0 10px 24px rgba(255, 176, 32, .35); }
+  50% { box-shadow: 0 10px 30px rgba(255, 176, 32, .7), 0 0 0 4px rgba(255, 210, 63, .35); }
+}
+@media (prefers-reduced-motion: reduce) { .buy-btn-best { animation: none; } }
+a.sticky-btn { text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center; }

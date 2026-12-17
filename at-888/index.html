@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Світло під час відключень — AT-888 за 1490 грн</title>
   <link rel="stylesheet" href="../style.css?v=4">
-  <link rel="stylesheet" href="at888.css?v=5">
+  <link rel="stylesheet" href="at888.css?v=6">
   <script src="pixel.js"></script>
 </head>
 <body>
@@ -43,9 +43,9 @@
         </div>
       </div>
 
-      <button type="button" class="cta cta-main cta-btn cta-big" data-buy="AT-888">
-        🛒 Купити за 1490 грн
-      </button>
+      <a href="#order" class="cta cta-main cta-btn cta-big cta-scroll">
+        🛒 Купити
+      </a>
       <p class="microcopy">
         Без передоплати. Платите на пошті, коли отримаєте.
       </p>
@@ -76,7 +76,24 @@
     <section id="order" class="order section-pad">
       <div class="order-badge">🎁 Після «Купити» — збери свою акцію</div>
       <h2>Обери свій комплект</h2>
-      <p class="order-lead">Натисніть зелену кнопку, напишіть ім’я і телефон. Ми передзвонимо. Платите на пошті.</p>
+      <p class="order-lead">Оберіть комплект і натисніть «Купити». Напишіть ім’я і телефон, ми передзвонимо. Платите на пошті.</p>
+
+      <div class="buy-card buy-card-best">
+        <div class="best-ribbon">🔥 Найвигідніша пропозиція</div>
+        <img src="img/at9022-1.webp" alt="Комплект AT-9022" loading="lazy" width="96" height="96">
+        <div class="buy-card-text">
+          <b>AT-9022</b>
+          <small>3 лампочки, прожектор, 9000 мА·год, 2 USB</small>
+          <span class="buy-card-price">1690 грн</span>
+        </div>
+        <ul class="best-perks">
+          <li>🔋 Акумулятор <b>удвічі більший</b>: 9000 проти 4500 мА·год</li>
+          <li>💡 Світить <b>удвічі довше</b></li>
+          <li>🔦 Потужний прожектор і 2 USB для телефонів</li>
+        </ul>
+        <div class="best-deal">Усе це лише <b>+200 грн</b> до ціни AT-888</div>
+        <button type="button" class="buy-btn buy-btn-best" data-buy="AT-9022">🔥 Купити AT-9022</button>
+      </div>
 
       <div class="buy-card">
         <img src="img/at888-1.webp" alt="Комплект AT-888" loading="lazy" width="96" height="96">
@@ -88,15 +105,6 @@
         <button type="button" class="buy-btn" data-buy="AT-888">🛒 Купити AT-888</button>
       </div>
 
-      <div class="buy-card">
-        <img src="img/at9022-1.webp" alt="Комплект AT-9022" loading="lazy" width="96" height="96">
-        <div class="buy-card-text">
-          <b>AT-9022 <em>світить довше</em></b>
-          <small>3 лампочки, прожектор, 9000 мА·год, 2 USB</small>
-          <span class="buy-card-price">1690 грн</span>
-        </div>
-        <button type="button" class="buy-btn" data-buy="AT-9022">🛒 Купити AT-9022</button>
-      </div>
 
       <div class="order-points">
         <span>✓ Без передоплати</span>
@@ -134,7 +142,7 @@
       <small>AT-888</small>
       <b>1490 грн</b>
     </div>
-    <button type="button" class="sticky-btn" data-buy="AT-888">🛒 Купити</button>
+    <a href="#order" class="sticky-btn">🛒 Купити</a>
   </div>
 
   <!-- ===== ВІКНО «ЗБЕРИ СВОЮ АКЦІЮ» ===== -->
@@ -221,6 +229,6 @@
 
   <div class="confetti" id="confetti" aria-hidden="true"></div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
