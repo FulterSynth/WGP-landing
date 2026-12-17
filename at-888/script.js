@@ -85,6 +85,7 @@
       progress.textContent = 'Набір 1/2 · додай ще одну річ або бери як є';
     }
     priceEl.textContent = totalPrice() + ' грн';
+    submitBtn.textContent = '✅ Замовити за ' + totalPrice() + ' грн';
     picker.querySelectorAll('[data-addon]').forEach(function (b) {
       b.classList.toggle('is-picked', b.getAttribute('data-addon') === (state.addon || 'none'));
     });
