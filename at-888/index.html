@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Світло під час відключень — AT-888 за 1490 грн</title>
   <link rel="stylesheet" href="../style.css?v=4">
-  <link rel="stylesheet" href="at888.css?v=4">
+  <link rel="stylesheet" href="at888.css?v=5">
   <script src="pixel.js"></script>
 </head>
 <body>
@@ -33,12 +33,6 @@
         <img src="img/at888-1.webp" alt="Комплект AT-888: блок з акумулятором, сонячна панель і 3 лампочки" loading="eager" width="1680" height="1680">
       </figure>
 
-      <div class="spec-grid">
-        <div class="spec"><b>💡 3</b><span>лампочки на дротах</span></div>
-        <div class="spec"><b>🔦 1</b><span>ліхтар у ручці</span></div>
-        <div class="spec"><b>📱 USB</b><span>для телефону</span></div>
-      </div>
-
       <div class="offer-card">
         <div>
           <div class="offer-label">Ціна комплекту</div>
@@ -49,12 +43,19 @@
         </div>
       </div>
 
-      <button type="button" class="cta cta-main cta-btn" data-buy="AT-888">
-        Купити <span>→</span>
+      <button type="button" class="cta cta-main cta-btn cta-big" data-buy="AT-888">
+        🛒 Купити за 1490 грн
       </button>
       <p class="microcopy">
-        Без передоплати · Огляд на пошті · Відправка 1–3 дні
+        Без передоплати. Платите на пошті, коли отримаєте.
       </p>
+
+      <div class="spec-grid">
+        <div class="spec"><b>💡 3</b><span>лампочки на дротах</span></div>
+        <div class="spec"><b>🔦 1</b><span>ліхтар у ручці</span></div>
+        <div class="spec"><b>📱 USB</b><span>для телефону</span></div>
+      </div>
+
     </section>
 
     <!-- ===== ЧОМУ БЕРУТЬ ===== -->
@@ -75,7 +76,7 @@
     <section id="order" class="order section-pad">
       <div class="order-badge">🎁 Після «Купити» — збери свою акцію</div>
       <h2>Обери свій комплект</h2>
-      <p class="order-lead">Оплата при отриманні. Після кнопки зможеш додати в набір ще одну річ.</p>
+      <p class="order-lead">Натисніть зелену кнопку, напишіть ім’я і телефон. Ми передзвонимо. Платите на пошті.</p>
 
       <div class="buy-card">
         <img src="img/at888-1.webp" alt="Комплект AT-888" loading="lazy" width="96" height="96">
@@ -84,7 +85,7 @@
           <small>3 лампочки, ліхтар, 4500 мА·год</small>
           <span class="buy-card-price">1490 грн</span>
         </div>
-        <button type="button" class="buy-btn" data-buy="AT-888">Купити</button>
+        <button type="button" class="buy-btn" data-buy="AT-888">🛒 Купити AT-888</button>
       </div>
 
       <div class="buy-card">
@@ -94,7 +95,7 @@
           <small>3 лампочки, прожектор, 9000 мА·год, 2 USB</small>
           <span class="buy-card-price">1690 грн</span>
         </div>
-        <button type="button" class="buy-btn" data-buy="AT-9022">Купити</button>
+        <button type="button" class="buy-btn" data-buy="AT-9022">🛒 Купити AT-9022</button>
       </div>
 
       <div class="order-points">
@@ -133,7 +134,7 @@
       <small>AT-888</small>
       <b>1490 грн</b>
     </div>
-    <button type="button" class="sticky-btn" data-buy="AT-888">Купити</button>
+    <button type="button" class="sticky-btn" data-buy="AT-888">🛒 Купити</button>
   </div>
 
   <!-- ===== ВІКНО «ЗБЕРИ СВОЮ АКЦІЮ» ===== -->
@@ -161,7 +162,7 @@
           <button type="button" class="slot slot-empty" id="slotAddon" aria-expanded="false">
             <span class="slot-q">?</span>
             <b>Додати</b>
-            <small>натисни й обери</small>
+            <small>+200 грн, за бажанням</small>
           </button>
         </div>
 
@@ -193,14 +194,14 @@
         </div>
 
         <form class="order-form" id="orderForm" novalidate>
-          <label for="name">Ваше ім'я</label>
+          <label for="name">1. Ваше ім'я</label>
           <input type="text" id="name" name="name" placeholder="Іван" autocomplete="name" required>
 
-          <label for="phone">Телефон</label>
-          <input type="tel" id="phone" name="phone" placeholder="+380 __ ___ __ __" autocomplete="tel" inputmode="tel" required>
+          <label for="phone">2. Ваш телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="097 123 45 67" autocomplete="tel" inputmode="tel" required>
 
           <button type="submit" id="submitBtn">
-            Забрати набір <span>→</span>
+            ✅ Замовити
           </button>
 
           <p class="form-note" id="formNote">
@@ -213,13 +214,13 @@
         <div class="done-icon">🎉</div>
         <h2>Набір зібрано!</h2>
         <p id="doneText">Ми зателефонуємо, щоб підтвердити замовлення.</p>
-        <button type="button" class="cta cta-main" data-close>Супер <span>✓</span></button>
+        <button type="button" class="cta cta-main cta-btn cta-big" data-close>Добре</button>
       </div>
     </div>
   </div>
 
   <div class="confetti" id="confetti" aria-hidden="true"></div>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
