@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffd02f">
+  <meta name="description" content="Чорна футболка з котом, який усе бачить. 549 грн, розміри S–3XL, 100% бавовна.">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="А в сусідів світло є. Футболка з котом, 549 грн">
+  <meta property="og:description" content="Він усе бачить. Чорна, 100% бавовна, розміри S–3XL.">
+  <meta property="og:image" content="https://fultersynth.github.io/WGP-landing/kit/img/og.jpg">
+  <title>Футболка «А в сусідів світло є» — 549 грн</title>
+  <link rel="stylesheet" href="kit.css?v=1">
+  <script src="pixel.js?v=1"></script>
+</head>
+<body>
+  <main class="shell">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <p class="shop">Магазин Sunset</p>
+      <h1>А в сусідів світло є</h1>
+      <p class="hero-copy">Футболка для тих, хто під час відключення першим біжить до вікна.</p>
+      <img class="hero-img" src="img/kit-1.webp" alt="Чорна футболка з котом і написом «А в сусідів світло є, я все бачу»" width="1200" height="1200">
+      <div class="hero-buy">
+        <p class="price">549 грн</p>
+        <a href="#order" class="btn">Купити</a>
+        <p class="under-btn">150 грн передоплата, решта на пошті</p>
+      </div>
+    </section>
+
+    <!-- ===== ПРИНТ БЛИЖЧЕ ===== -->
+    <section class="close">
+      <img src="img/kit-2.webp" alt="Принт зблизька: кіт із жовтими очима" loading="lazy" width="1200" height="1000">
+      <h2>Він усе бачить</h2>
+      <p>У вас темно, а в сусіда навпроти чайник кипить. Подаруйте тому, хто знає графік відключень напам'ять.</p>
+    </section>
+
+    <!-- ===== ФАКТИ ===== -->
+    <section class="facts">
+      <h2>Що за футболка</h2>
+      <dl>
+        <div><dt>Тканина</dt><dd>100% бавовна, 155 г/м²</dd></div>
+        <div><dt>Колір</dt><dd>чорний</dd></div>
+        <div><dt>Розміри</dt><dd>від S до 3XL</dd></div>
+        <div><dt>Друк</dt><dd>1–2 дні після підтвердження</dd></div>
+        <div><dt>Доставка</dt><dd>Нова Пошта, за тарифом пошти</dd></div>
+        <div><dt>Прання</dt><dd>30°, вивернути, без відбілювача</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== ЗАМОВЛЕННЯ ===== -->
+    <section class="order" id="order">
+      <div id="orderBuild">
+        <h2>Замовити</h2>
+        <form id="orderForm" novalidate>
+          <fieldset>
+            <legend>1. Ваш розмір</legend>
+            <div class="sizes">
+              <label><input type="radio" name="size" value="S"><span>S</span></label>
+              <label><input type="radio" name="size" value="M"><span>M</span></label>
+              <label><input type="radio" name="size" value="L"><span>L</span></label>
+              <label><input type="radio" name="size" value="XL"><span>XL</span></label>
+              <label><input type="radio" name="size" value="XXL"><span>XXL</span></label>
+              <label><input type="radio" name="size" value="3XL"><span>3XL</span></label>
+            </div>
+            <p class="size-hint" id="sizeHint" aria-live="polite">Покладіть свою футболку на стіл і порівняйте ширину.</p>
+          </fieldset>
+
+          <label class="field" for="name">2. Ваше ім'я</label>
+          <input class="text" type="text" id="name" name="name" autocomplete="name">
+
+          <label class="field" for="phone">3. Ваш телефон</label>
+          <input class="text" type="tel" id="phone" name="phone" placeholder="097 123 45 67" autocomplete="tel" inputmode="tel">
+
+          <p class="form-note" id="formNote" role="alert" hidden></p>
+          <button type="submit" class="btn" id="submitBtn">Замовити за 549 грн</button>
+          <p class="after">Передзвонимо, перевіримо розмір і надішлемо дані для передоплати 150 грн. Решту 399 грн платите на пошті.</p>
+        </form>
+      </div>
+
+      <div class="done" id="orderDone" tabindex="-1" hidden>
+        <h2 id="doneTitle">Кіт прийняв замовлення</h2>
+        <p id="doneText"></p>
+      </div>
+    </section>
+
+    <!-- ===== ПИТАННЯ ===== -->
+    <section class="faq">
+      <h2>Питання</h2>
+      <details>
+        <summary>Які розміри в сантиметрах?</summary>
+        <table>
+          <thead><tr><th>Розмір</th><th>Ширина</th><th>Довжина</th></tr></thead>
+          <tbody>
+            <tr><td>S</td><td>50</td><td>68</td></tr>
+            <tr><td>M</td><td>52</td><td>70</td></tr>
+            <tr><td>L</td><td>54</td><td>72</td></tr>
+            <tr><td>XL</td><td>56</td><td>74</td></tr>
+            <tr><td>XXL</td><td>58</td><td>76</td></tr>
+            <tr><td>3XL</td><td>60</td><td>78</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <details>
+        <summary>Навіщо передоплата?</summary>
+        <p>Футболку друкуємо після замовлення, саме у вашому розмірі. 150 грн входять у ціну, зверху нічого не додаємо.</p>
+      </details>
+      <details>
+        <summary>А якщо не підійде?</summary>
+        <p>Маєте 14 днів, щоб повернути нову, неношену футболку. Якщо друк чи тканина з браком, замінимо за наш рахунок.</p>
+      </details>
+    </section>
+
+    <footer>© 2026 Магазин Sunset. На картинках макет, відтінок друку може трохи відрізнятися.</footer>
+  </main>
+
+  <div class="sticky" id="stickyBuy">
+    <b>549 грн</b>
+    <a href="#order" class="btn">Купити</a>
+  </div>
+
+  <script src="script.js?v=1"></script>
+</body>
+</html>
