@@ -28,7 +28,7 @@
   window.fbq('init', META_PIXEL_ID);
   window.fbq('track', 'PageView');
   window.fbq('track', 'ViewContent', {
-    content_name: 'Футболка «А в сусідів світло є»', content_ids: ['TSHIRT-KIT'], content_type: 'product',
+    content_name: 'Футболка «А в сусідів є»', content_ids: ['TSHIRT-KIT'], content_type: 'product',
     value: 549, currency: 'UAH'
   });
 

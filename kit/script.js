@@ -9,7 +9,7 @@
 
   const ORDERS_OPEN = false;
   const MAKE_WEBHOOK_URL = 'https://hook.eu1.make.com/hmmvr88wndy4t4h026hmkkbwmene7bjk';
-  const PRODUCT = 'Футболка «А в сусідів світло є»';
+  const PRODUCT = 'Футболка «А в сусідів є»';
   const PRICE = 549;
   const SIZES = { S: [50, 68], M: [52, 70], L: [54, 72], XL: [56, 74], XXL: [58, 76], '3XL': [60, 78] };
 
@@ -55,7 +55,7 @@
 
     if (!size) { showError('Оберіть розмір.'); form.querySelector('[name=size]').focus(); return; }
     if (name.length < 2) { showError("Напишіть ваше ім'я."); $('name').focus(); return; }
-    if (!/^\+380\d{9}$/.test(phone)) { showError('Перевірте телефон, має бути 10 цифр, наприклад 097 123 45 67.'); $('phone').focus(); return; }
+    if (!/^\+380\d{9}$/.test(phone)) { showError('У номері має бути 10 цифр, наприклад 097 123 45 67.'); $('phone').focus(); return; }
 
     showError('');
     submitBtn.disabled = true;
@@ -69,7 +69,7 @@
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         track('Lead');
-        $('doneText').textContent = 'Розмір ' + size + '. Зателефонуємо, щоб підтвердити замовлення й надіслати дані для передоплати.';
+        $('doneText').textContent = 'Розмір ' + size + '. Скоро передзвонимо щодо доставки й передоплати.';
       } else {
         $('doneTitle').textContent = 'Продаж ще не відкрито';
         $('doneText').textContent = 'Це пробний перегляд сторінки. Замовлення нікуди не надіслано.';
@@ -82,7 +82,7 @@
       showError('Не вдалося надіслати. Перевірте інтернет і натисніть ще раз.');
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Замовити за ' + PRICE + ' грн';
+      submitBtn.textContent = 'Замовити';
     }
   });
 
@@ -93,6 +93,6 @@
       $('stickyBuy').classList.toggle('hidden', seen.size > 0);
     });
     observer.observe($('order'));
-    observer.observe(document.querySelector('.hero-buy .btn'));
+    observer.observe($('topBuy'));
   }
 })();

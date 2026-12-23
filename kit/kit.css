@@ -1,141 +1,80 @@
-/* Футболка «А в сусідів світло є»: кольори взяті з самого принта. */
-@font-face {
-  font-family: Unbounded; font-weight: 900; font-display: swap;
-  src: url(fonts/unbounded-latin-900-normal.woff2) format("woff2");
-  unicode-range: U+0000-00FF, U+2013-2026;
-}
-@font-face {
-  font-family: Unbounded; font-weight: 900; font-display: swap;
-  src: url(fonts/unbounded-cyrillic-900-normal.woff2) format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-
-:root {
-  --yellow: #ffd02f;
-  --black: #14161c;
-  --cream: #f6f1e4;
-  --orange: #ff8a1f;
-  --muted: #4d4a41;
-}
+/* Сторінка футболки. Проста картка товару: фото, ціна, розмір, замовлення. */
+:root { --ink: #1c1c1e; --grey: #5c5b57; --line: #cfcdc6; --photo: #ecebe7; --red: #b3261e; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  margin: 0;
-  font: 18px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  color: var(--black);
-  background: var(--cream);
+  margin: 0; background: #fff; color: var(--ink);
+  font: 18px/1.5 Arial, "Helvetica Neue", Helvetica, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 [hidden] { display: none !important; }
 img { display: block; width: 100%; height: auto; }
-h1, h2 { font-family: Unbounded, sans-serif; font-weight: 900; line-height: 1.08; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(34px, 10.4vw, 64px); letter-spacing: -.03em; }
-h2 { font-size: clamp(26px, 7.4vw, 40px); letter-spacing: -.02em; }
-p { margin: 0; }
-section { padding: 44px 20px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; }
+h2 { font-size: 20px; line-height: 1.3; margin: 30px 0 6px; }
+p { margin: 10px 0 0; }
+
+/* Друге фото підглядає збоку, його можна прогорнути */
+.photos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; background: var(--photo); gap: 4px; }
+.photos img { flex: 0 0 92%; width: 92%; aspect-ratio: 1; object-fit: cover; scroll-snap-align: start; }
+
+.info { padding: 22px 20px 110px; }
+.price { font-size: 30px; font-weight: 700; margin-top: 4px; }
 
 .btn {
   display: flex; align-items: center; justify-content: center;
-  width: 100%; min-height: 68px; padding: 12px 20px;
-  border: 0; border-radius: 14px; cursor: pointer;
-  background: var(--black); color: var(--yellow);
-  font: 900 21px/1.2 Unbounded, sans-serif; text-align: center; text-decoration: none;
+  width: 100%; min-height: 64px; margin-top: 20px; padding: 10px 20px;
+  border: 0; border-radius: 6px; background: var(--ink); color: #fff;
+  font: 700 21px/1.2 Arial, sans-serif; text-decoration: none; cursor: pointer;
 }
-.btn:active { transform: translateY(2px); }
+.btn:hover { background: #000; }
 .btn:disabled { opacity: .6; cursor: default; }
-a:focus-visible, button:focus-visible, summary:focus-visible, .text:focus-visible,
-.sizes input:focus-visible + span { outline: 4px solid var(--orange); outline-offset: 3px; }
+a:focus-visible, .btn:focus-visible, .text:focus-visible,
+.sizes input:focus-visible + span { outline: 3px solid #e0a800; outline-offset: 2px; }
 
-/* ===== HERO ===== */
-.hero { background: var(--yellow); padding-top: 20px; }
-.shop { font-size: 16px; font-weight: 700; margin-bottom: 20px; }
-.hero-copy { font-size: 19px; margin-top: 14px; max-width: 30em; }
-.hero-img { margin: 8px auto 0; max-width: 620px; }
-.price { font: 900 40px/1 Unbounded, sans-serif; letter-spacing: -.03em; margin-bottom: 16px; }
-.under-btn { margin-top: 12px; font-size: 17px; font-weight: 600; }
-
-/* ===== ПРИНТ ===== */
-.close { background: var(--black); color: var(--cream); padding-top: 0; }
-.close img { width: calc(100% + 40px); max-width: none; margin: 0 -20px 26px; }
-.close p { margin-top: 14px; color: #d9d4c6; }
-
-/* ===== ФАКТИ ===== */
-.facts dl { margin: 20px 0 0; }
-.facts dl div { display: grid; grid-template-columns: 104px 1fr; gap: 14px; padding: 13px 0; border-top: 2px solid var(--black); }
-.facts dt { color: var(--muted); }
-.facts dd { margin: 0; font-weight: 700; }
-
-/* ===== ЗАМОВЛЕННЯ ===== */
-.order { background: var(--yellow); scroll-margin-top: 0; }
-fieldset { border: 0; padding: 0; margin: 22px 0 0; min-width: 0; }
-legend, .field { display: block; padding: 0; font-size: 19px; font-weight: 700; margin-bottom: 10px; }
-.sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.sizes label { position: relative; cursor: pointer; }
+/* Кіт сидить на рамці форми */
+.cat { width: 132px; margin: 34px 22px -4px auto; position: relative; }
+.order { border: 3px solid var(--ink); border-radius: 6px; padding: 20px 18px 22px; scroll-margin-top: 12px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend, .field { display: block; padding: 0; font-weight: 700; margin-bottom: 8px; }
+.field { margin-top: 20px; }
+.sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sizes label { position: relative; }
 .sizes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .sizes span {
-  display: flex; align-items: center; justify-content: center; min-height: 62px;
-  border: 2px solid var(--black); border-radius: 14px; background: #fff;
-  font: 900 20px/1 Unbounded, sans-serif;
+  display: flex; align-items: center; justify-content: center; min-height: 56px;
+  border: 1px solid #8b8983; border-radius: 6px; font-size: 20px;
 }
-.sizes input:checked + span { background: var(--black); color: var(--yellow); }
-.size-hint { margin-top: 12px; font-size: 17px; }
-.field { margin-top: 22px; }
+.sizes input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
 .text {
-  width: 100%; height: 64px; padding: 0 16px;
-  border: 2px solid var(--black); border-radius: 14px; background: #fff; color: var(--black);
-  font: inherit; font-size: 21px;
+  width: 100%; height: 60px; padding: 0 14px; border: 1px solid #8b8983; border-radius: 6px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 20px;
 }
-.text::placeholder { color: #77736a; }
-.form-note { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: #a3210f; color: #fff; font-weight: 700; }
-.order .btn { margin-top: 22px; }
-.after { margin-top: 14px; font-size: 17px; }
-.done { min-height: 260px; outline: 0; }
-.done p { margin-top: 16px; font-size: 20px; }
+.text::placeholder { color: #77756f; }
+.hint { font-size: 17px; color: var(--grey); }
+.error { color: var(--red); font-weight: 700; }
+.done { outline: 0; }
+.done h2 { margin-top: 0; font-size: 24px; }
 
-/* ===== ПИТАННЯ ===== */
-.faq details { border-top: 2px solid var(--black); }
-.faq h2 { margin-bottom: 20px; }
-.faq summary { padding: 17px 0; font-size: 19px; font-weight: 700; cursor: pointer; }
-.faq details p, .faq table { margin-bottom: 20px; }
-.faq table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.faq th { text-align: left; font-size: 16px; color: var(--muted); }
-.faq th, .faq td { padding: 7px 0; }
-.faq td:first-child { font-weight: 700; }
-footer { padding: 24px 20px 120px; font-size: 15px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 0; border-bottom: 1px solid var(--line); }
+thead th { font-weight: 400; color: var(--grey); }
+footer { margin-top: 36px; font-size: 15px; color: var(--grey); }
 
-/* ===== ЛИПКА КНОПКА ===== */
 .sticky {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-  display: flex; align-items: center; gap: 18px;
-  padding: 10px 14px calc(10px + env(safe-area-inset-bottom)) 20px;
-  background: var(--cream); border-top: 2px solid var(--black);
-  transition: transform .2s ease;
+  position: fixed; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 18px;
+  padding: 9px 14px calc(9px + env(safe-area-inset-bottom)) 20px; background: #fff; border-top: 1px solid var(--line);
 }
-.sticky b { font: 900 21px/1 Unbounded, sans-serif; white-space: nowrap; }
-.sticky .btn { min-height: 56px; font-size: 19px; }
-.sticky.hidden { transform: translateY(110%); visibility: hidden; }
+.sticky b { font-size: 22px; white-space: nowrap; }
+.sticky .btn { min-height: 54px; margin: 0; }
+.sticky.hidden { display: none; }
 
-/* ===== КОМП'ЮТЕР ===== */
 @media (min-width: 860px) {
-  section { padding: 72px max(40px, calc((100vw - 1080px) / 2)); }
-  .hero {
-    display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 48px;
-    grid-template-rows: auto auto auto 1fr; min-height: 720px; padding-top: 32px; padding-bottom: 40px;
-  }
-  .hero > * { grid-column: 1; }
-  .hero h1 { align-self: end; margin-top: 60px; }
-  .hero .hero-img { grid-column: 2; grid-row: 1 / -1; align-self: center; margin: 0; }
-  .hero-buy { margin-top: 32px; }
-  .close { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 56px; padding-top: 0; padding-bottom: 0; }
-  .close img { grid-row: 1 / 3; width: 100%; margin: 0; }
-  .close h2 { align-self: end; }
-  .order form, .done { max-width: 560px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; max-width: 1180px; margin: 0 auto; padding: 40px; }
+  .photos { display: block; background: none; position: sticky; top: 40px; align-self: start; }
+  .photos img { width: 100%; }
+  .photos img + img { width: 38%; margin-top: 12px; }
+  .info { padding: 0 0 40px; }
   .sticky { display: none; }
-  footer { padding: 24px max(40px, calc((100vw - 1080px) / 2)) 40px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .sticky { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
