@@ -121,7 +121,7 @@
     slotAddon.setAttribute('aria-expanded', 'false');
     build.hidden = false;
     done.hidden = true;
-    showNote('Оплата при отриманні. Передзвонимо й підтвердимо.', null);
+    showNote('Доставка безкоштовна. Оплата при отриманні.', null);
     render();
     bundle.hidden = false;
     document.body.classList.add('no-scroll');

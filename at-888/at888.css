@@ -302,3 +302,11 @@ a.cta-scroll { text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) { .buy-btn-best { animation: none; } }
 a.sticky-btn { text-decoration: none; text-align: center; display: flex; align-items: center; justify-content: center; }
+
+/* Чесний підпис під картинкою зі світлом */
+.hero-media { position: relative; }
+.hero-media figcaption {
+  position: absolute; right: 8px; top: 8px;
+  padding: 4px 9px; border-radius: 999px;
+  background: rgba(7, 17, 13, .78); color: #fff; font-size: 12px; line-height: 1.2;
+}
