@@ -4,7 +4,8 @@
    (Events Manager → Джерела даних → твій піксель → ID).
    Поки ID порожній, нічого не завантажується.
    Події: PageView, ViewContent (вхід на сторінку),
-   InitiateCheckout (почали заповнювати форму),
+   BuyClick (своя подія: перше «Купити», яке веде до вибору),
+   InitiateCheckout (відкрили вікно замовлення),
    Lead (замовлення успішно відправлене, з ціною в UAH).
    ========================================================= */
 (function () {
@@ -13,6 +14,7 @@
   var META_PIXEL_ID = '2703356980180763';
 
   window.wgpTrack = function () {};
+  window.wgpTrackCustom = function () {};
   if (!META_PIXEL_ID) return;
 
   !function (f, b, e, v, n, t, s) {
@@ -32,10 +34,13 @@
     value: 1490, currency: 'UAH'
   });
 
-  window.wgpTrack = function (event, params) {
+  function send(method, event, params) {
     try {
       var eventId = event + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
-      window.fbq('track', event, params || {}, { eventID: eventId });
+      window.fbq(method, event, params || {}, { eventID: eventId });
     } catch (e) { /* аналітика не повинна ламати замовлення */ }
-  };
+  }
+
+  window.wgpTrack = function (event, params) { send('track', event, params); };
+  window.wgpTrackCustom = function (event, params) { send('trackCustom', event, params); };
 })();

@@ -1,10 +1,9 @@
 /* =========================================================
    AT-888 / AT-9022 — script.js (замовлення через Make Webhook)
 
-   Механіка «Збери свою акцію»: на сторінці лише кнопки «Купити».
-   Після натискання відкривається вікно набору: комірка 1 — обраний
-   комплект, комірка 2 — порожня, туди можна (необов'язково) покласти
-   одне доповнення. Будь-яке доповнення коштує однаково: +ADDON_PRICE.
+   Після «Купити AT-…» відкривається вікно замовлення: комплект з ціною,
+   рядок «Додати річ» (необов'язково) і одразу форма, щоб вона була видна
+   без прокрутки. Будь-яке доповнення коштує однаково: +ADDON_PRICE.
 
    Сценарій Make «WGP» визначає товар у LP-CRM за назвою:
    "AT-9022" → product_id 8, "AT-888" → 7, інакше → 5 (WGP).
@@ -40,8 +39,7 @@
   const slotMainName = $('slotMainName');
   const slotAddon = $('slotAddon');
   const picker = $('picker');
-  const bar = $('bundleBar');
-  const progress = $('bundleProgress');
+  const slotMainNote = $('slotMainNote');
   const priceEl = $('bundlePrice');
   const form = $('orderForm');
   const submitBtn = $('submitBtn');
@@ -74,18 +72,16 @@
 
     if (state.addon) {
       const a = ADDONS[state.addon];
-      slotAddon.className = 'slot slot-filled slot-opened';
-      slotAddon.innerHTML = '<img src="' + a.img + '" alt=""><b>' + a.short + '</b><small>змінити</small>';
-      bar.style.width = '100%';
-      progress.textContent = 'Набір 2/2 · зібрано! 🎉';
+      slotMainNote.textContent = '+ ' + a.short;
+      slotAddon.className = 'addon-row is-added';
+      slotAddon.innerHTML = '<span>✅ ' + a.short + '</span><small>змінити</small>';
     } else {
-      slotAddon.className = 'slot slot-empty';
-      slotAddon.innerHTML = '<span class="slot-q">?</span><b>Додати</b><small>+' + ADDON_PRICE + ' грн, за бажанням</small>';
-      bar.style.width = '50%';
-      progress.textContent = 'Набір 1/2 · додай ще одну річ або бери як є';
+      slotMainNote.textContent = 'комплект світла';
+      slotAddon.className = 'addon-row';
+      slotAddon.innerHTML = '<span>🎁 Додати річ, +' + ADDON_PRICE + '\u00a0грн</span><small>за бажанням</small>';
     }
     priceEl.textContent = totalPrice() + ' грн';
-    submitBtn.textContent = '✅ Замовити за ' + totalPrice() + ' грн';
+    submitBtn.textContent = '✅ Замовити за ' + totalPrice() + '\u00a0грн';
     picker.querySelectorAll('[data-addon]').forEach(function (b) {
       b.classList.toggle('is-picked', b.getAttribute('data-addon') === (state.addon || 'none'));
     });
@@ -139,6 +135,16 @@
     setTimeout(function () { bundle.hidden = true; }, reduceMotion ? 0 : 220);
   }
 
+  // Перше «Купити» (верхнє й нижнє) лише прокручує до вибору комплекту.
+  // Окрема подія показує, скільки людей узагалі тиснуть кнопку.
+  document.querySelectorAll('a[href="#order"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (typeof window.wgpTrackCustom === 'function') {
+        window.wgpTrackCustom('BuyClick', { place: link.classList.contains('sticky-btn') ? 'sticky' : 'hero' });
+      }
+    });
+  });
+
   document.querySelectorAll('[data-buy]').forEach(function (btn) {
     btn.addEventListener('click', function () { openBundle(btn.getAttribute('data-buy')); });
   });
@@ -176,17 +182,18 @@
     if (type) formNote.classList.add(type);
   }
 
+  // Приймає номер у будь-якому звичному вигляді: 097…, 97…, 8 097…, 380…, +380…
+  // Повертає +380XXXXXXXXX або null, якщо це не український номер.
   function normalizePhone(raw) {
-    let v = String(raw || '').trim().replace(/[\s\-()]/g, '');
-    if (v.startsWith('0')) v = '+38' + v;
-    if (v.startsWith('380')) v = '+' + v;
-    if (!v.startsWith('+')) v = '+' + v;
-    return v;
+    let d = String(raw || '').replace(/\D/g, '').replace(/^00/, '');
+    if (d.length === 13 && d.startsWith('3800')) d = '380' + d.slice(4); // +380 097…
+    const m = d.match(/^(?:380|80|0)?([1-9]\d{8})$/);
+    return m ? '+380' + m[1] : null;
   }
 
   function validate(data) {
-    if (!data.name || data.name.length < 2) return 'Вкажіть ім’я (мінімум 2 символи)';
-    if (!/^\+380\d{9}$/.test(normalizePhone(data.phone))) return 'Вкажіть телефон у форматі +380XXXXXXXXX';
+    if (!data.name || data.name.length < 2) return { field: 'name', text: 'Напишіть ваше ім’я' };
+    if (!normalizePhone(data.phone)) return { field: 'phone', text: 'Перевірте номер. Приклад: 097\u00a0123\u00a045\u00a067' };
     return null;
   }
 
@@ -209,7 +216,7 @@
     e.preventDefault();
     const data = { name: $('name').value.trim(), phone: $('phone').value.trim() };
     const error = validate(data);
-    if (error) { showNote(error, 'error'); return; }
+    if (error) { showNote(error.text, 'error'); $(error.field).focus(); return; }
 
     submitBtn.disabled = true;
     const originalText = submitBtn.innerHTML;
