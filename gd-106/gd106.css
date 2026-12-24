@@ -1,0 +1,10 @@
+/* GD-106: доповнення до ../at-888/at888.css */
+.quick-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+.quick-wide { grid-column: 1 / -1; }
