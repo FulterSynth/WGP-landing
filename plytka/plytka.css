@@ -1,0 +1,28 @@
+/* Газова плитка: доповнення до ../at-888/at888.css */
+.quick-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+.quick-wide { grid-column: 1 / -1; }
+button.cta-big { width: 100%; cursor: pointer; font-family: inherit; }
+.hero-media img { object-fit: contain; background: #fff; }
+
+/* Попередження, які треба побачити до замовлення */
+.need-gas {
+  grid-column: 1 / -1;
+  padding: 11px 13px; border-radius: 14px;
+  background: rgba(255, 210, 63, .14);
+  border: 1.5px solid rgba(255, 210, 63, .6);
+  font-size: 16px; line-height: 1.4; color: #fff;
+}
+.need-gas b { color: #ffd23f; }
+.safety ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.safety li {
+  padding: 13px 14px; border-radius: 14px;
+  background: #fff8e1; border: 1px solid #f0d68a;
+  font-size: 16px; line-height: 1.4; color: #33290a;
+}
