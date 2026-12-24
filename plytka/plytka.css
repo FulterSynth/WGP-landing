@@ -10,6 +10,7 @@
 .quick-wide { grid-column: 1 / -1; }
 button.cta-big { width: 100%; cursor: pointer; font-family: inherit; }
 .hero-media img { object-fit: contain; background: #fff; }
+.buy-card img { object-fit: contain; }
 
 /* Попередження, які треба побачити до замовлення */
 .need-gas {

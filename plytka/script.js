@@ -17,7 +17,7 @@
   const ADDON_PRICE = 200; // має збігатися з ціною доповнення в сценарії Make
 
   const VARIANTS = {
-    'BDZ-155-A': { title: 'Газова плитка', product: 'Газова плитка BDZ-155-A', price: 849, img: 'img/plytka-1.webp' }
+    'BDZ-155-A': { title: 'Газова плитка', product: 'Газова плитка BDZ-155-A', price: 849, img: 'img/plytka-3d.webp' }
   };
 
   const ADDONS = {
