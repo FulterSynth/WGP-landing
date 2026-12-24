@@ -8,8 +8,8 @@
   <meta name="referrer" content="no-referrer">
   <title>Світло під час відключень — AT-888 за 1490 грн</title>
   <link rel="stylesheet" href="../style.css?v=4">
-  <link rel="stylesheet" href="at888.css?v=6">
-  <script src="pixel.js"></script>
+  <link rel="stylesheet" href="at888.css?v=7">
+  <script src="pixel.js?v=2"></script>
 </head>
 <body>
   <main class="site-shell">
@@ -39,7 +39,7 @@
           <div class="price">1490<small> грн</small></div>
         </div>
         <div class="cod-badge">
-          <span>🎁 Збери<br>свою акцію</span>
+          <span>💵 Оплата<br>на пошті</span>
         </div>
       </div>
 
@@ -71,26 +71,8 @@
 
     <!-- ===== ВИБІР КОМПЛЕКТУ ===== -->
     <section id="order" class="order section-pad">
-      <div class="order-badge">🎁 Після «Купити» — збери свою акцію</div>
-      <h2>Обери свій комплект</h2>
-      <p class="order-lead">Оберіть комплект і натисніть «Купити». Напишіть ім’я і телефон, ми передзвонимо. Платите на пошті.</p>
-
-      <div class="buy-card buy-card-best">
-        <div class="best-ribbon">🔥 Найвигідніша пропозиція</div>
-        <img src="img/at9022-1.webp" alt="Комплект AT-9022" loading="lazy" width="96" height="96">
-        <div class="buy-card-text">
-          <b>AT-9022</b>
-          <small>3 лампочки, прожектор, 9000 мА·год, 2 USB</small>
-          <span class="buy-card-price">1690 грн</span>
-        </div>
-        <ul class="best-perks">
-          <li>🔋 Акумулятор <b>удвічі більший</b>: 9000 проти 4500 мА·год</li>
-          <li>💡 Світить <b>удвічі довше</b></li>
-          <li>🔦 Потужний прожектор і 2 USB для телефонів</li>
-        </ul>
-        <div class="best-deal">Усе це лише <b>+200 грн</b> до ціни AT-888</div>
-        <button type="button" class="buy-btn buy-btn-best" data-buy="AT-9022">🔥 Купити AT-9022</button>
-      </div>
+      <h2>Оберіть комплект</h2>
+      <p class="order-lead">Натисніть «Купити», напишіть ім’я і телефон. Ми передзвонимо.</p>
 
       <div class="buy-card">
         <img src="img/at888-1.webp" alt="Комплект AT-888" loading="lazy" width="96" height="96">
@@ -102,6 +84,21 @@
         <button type="button" class="buy-btn" data-buy="AT-888">🛒 Купити AT-888</button>
       </div>
 
+      <div class="buy-card buy-card-best">
+        <div class="best-ribbon">🔥 Світить удвічі довше</div>
+        <img src="img/at9022-1.webp" alt="Комплект AT-9022" loading="lazy" width="96" height="96">
+        <div class="buy-card-text">
+          <b>AT-9022</b>
+          <small>3 лампочки, прожектор, 9000 мА·год, 2 USB</small>
+          <span class="buy-card-price">1690 грн</span>
+        </div>
+        <ul class="best-perks">
+          <li>🔋 Акумулятор <b>удвічі більший</b>: 9000 проти 4500 мА·год</li>
+          <li>🔦 Потужний прожектор і 2 USB для телефонів</li>
+        </ul>
+        <div class="best-deal">Усе це лише <b>+200 грн</b> до ціни AT-888</div>
+        <button type="button" class="buy-btn buy-btn-best" data-buy="AT-9022">🔥 Купити AT-9022</button>
+      </div>
 
       <div class="order-points">
         <span>✓ Без передоплати</span>
@@ -149,30 +146,21 @@
       <button type="button" class="bundle-close" data-close aria-label="Закрити">×</button>
 
       <div id="bundleBuild">
-        <div class="bundle-kicker">🎁 Збери свою акцію</div>
-        <h2 id="bundleTitle">Твій набір</h2>
+        <h2 id="bundleTitle">Ваше замовлення</h2>
 
-        <div class="bundle-progress" aria-hidden="true">
-          <div class="bundle-progress-bar" id="bundleBar"></div>
-        </div>
-        <div class="bundle-progress-label" id="bundleProgress">Набір 1/2 · додай ще одну річ або бери як є</div>
-
-        <div class="slots">
-          <div class="slot slot-filled" id="slotMain">
-            <img id="slotMainImg" src="img/at888-1.webp" alt="">
+        <div class="kit-row">
+          <img id="slotMainImg" src="img/at888-1.webp" alt="">
+          <div>
             <b id="slotMainName">AT-888</b>
-            <small>комплект світла</small>
+            <small id="slotMainNote">комплект світла</small>
           </div>
-          <div class="slot-plus">+</div>
-          <button type="button" class="slot slot-empty" id="slotAddon" aria-expanded="false">
-            <span class="slot-q">?</span>
-            <b>Додати</b>
-            <small>+200 грн, за бажанням</small>
-          </button>
+          <b class="kit-price" id="bundlePrice">1490 грн</b>
         </div>
+
+        <button type="button" class="addon-row" id="slotAddon" aria-expanded="false" aria-controls="picker"></button>
 
         <div class="picker" id="picker" hidden>
-          <div class="picker-title">Обери, що покласти в набір · будь-що за +200 грн</div>
+          <div class="picker-title">Оберіть одну річ, будь-яка за +200 грн</div>
           <div class="picker-grid">
             <button type="button" class="pick" data-addon="garland">
               <img src="img/gift-garland.webp" alt="" loading="lazy">
@@ -191,11 +179,6 @@
             </button>
           </div>
           <button type="button" class="pick-none" data-addon="none">Без доповнення</button>
-        </div>
-
-        <div class="bundle-total">
-          <span>Ціна набору</span>
-          <b id="bundlePrice">1490 грн</b>
         </div>
 
         <form class="order-form" id="orderForm" novalidate>
@@ -217,7 +200,7 @@
 
       <div class="bundle-done" id="bundleDone" hidden>
         <div class="done-icon">🎉</div>
-        <h2>Набір зібрано!</h2>
+        <h2>Замовлення прийнято!</h2>
         <p id="doneText">Ми зателефонуємо, щоб підтвердити замовлення.</p>
         <button type="button" class="cta cta-main cta-btn cta-big" data-close>Добре</button>
       </div>
@@ -226,6 +209,6 @@
 
   <div class="confetti" id="confetti" aria-hidden="true"></div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

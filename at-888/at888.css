@@ -77,44 +77,27 @@ body.no-scroll { overflow: hidden; }
   border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1);
   color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
 }
-.bundle-kicker { font-size: 12px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase; color: #8dffad; }
 .bundle h2 { color: #fff; margin: 6px 0 12px; }
 
-.bundle-progress { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, .1); overflow: hidden; }
-.bundle-progress-bar {
-  width: 50%; height: 100%; border-radius: inherit;
-  background: linear-gradient(90deg, var(--green), var(--green2));
-  transition: width .4s cubic-bezier(.3, 1.4, .5, 1);
+/* Комплект і ціна одним рядком, щоб форма була видна одразу */
+.kit-row { display: grid; grid-template-columns: 60px 1fr auto; gap: 12px; align-items: center; }
+.kit-row img { width: 60px; height: 60px; border-radius: 12px; object-fit: cover; background: #fff; }
+.kit-row b { display: block; font-size: 19px; }
+.kit-row small { display: block; font-size: 15px; color: #c9d6cf; }
+.kit-row .kit-price { font-size: 26px; font-weight: 950; color: #8dffad; white-space: nowrap; }
+.kit-price.bump { animation: bump .45s cubic-bezier(.3, 1.6, .5, 1); }
+.addon-row {
+  width: 100%; min-height: 50px; margin: 12px 0; padding: 8px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-family: inherit; text-align: left; color: #fff; cursor: pointer;
+  border: 2px dashed rgba(255, 210, 63, .6); border-radius: 14px; background: rgba(255, 210, 63, .08);
 }
-.bundle-progress-label { font-size: 12px; font-weight: 800; color: #c9d6cf; margin: 7px 0 14px; }
-
-.slots { display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; gap: 6px; }
-.slot {
-  display: flex; flex-direction: column; align-items: center; text-align: center;
-  min-height: 168px; padding: 10px 8px; border-radius: 18px;
-  font-family: inherit; color: #fff;
-}
-.slot img { width: 100%; aspect-ratio: 1; max-width: 120px; object-fit: cover; border-radius: 12px; background: #fff; margin-bottom: 7px; }
-.slot b { font-size: 14px; }
-.slot small { font-size: 11px; color: #9eaaa3; margin-top: 2px; }
-.slot-filled { border: 2px solid #31d968; background: rgba(49, 217, 104, .12); }
-.slot-empty {
-  justify-content: center; cursor: pointer;
-  border: 2px dashed rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .03);
-  animation: slotPulse 1.6s ease-in-out infinite;
-}
-.slot-empty .slot-q {
-  width: 60px; height: 60px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 8px;
-  font-size: 30px; font-weight: 950; color: #07110d;
-  background: linear-gradient(135deg, #ffd23f, #a9ff36);
-  box-shadow: 0 0 0 6px rgba(255, 210, 63, .15);
-}
-.slot-opened { cursor: pointer; animation: slotPop .45s cubic-bezier(.3, 1.6, .5, 1); }
-.slot-plus { text-align: center; font-size: 26px; font-weight: 950; color: #8dffad; }
-@keyframes slotPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); border-color: #ffd23f; } }
+.addon-row span { font-size: 17px; font-weight: 800; }
+.addon-row small { white-space: nowrap; font-size: 14px; color: #c9d6cf; }
+.addon-row.is-added { border: 2px solid #31d968; background: rgba(49, 217, 104, .12); }
 @keyframes slotPop { 0% { transform: scale(.6) rotate(-6deg); } 100% { transform: none; } }
 
-.picker { margin-top: 12px; padding: 12px; border-radius: 18px; background: rgba(255, 255, 255, .06); animation: slotPop .3s ease; }
+.picker { margin-bottom: 12px; padding: 12px; border-radius: 18px; background: rgba(255, 255, 255, .06); animation: slotPop .3s ease; }
 .picker-title { font-size: 12px; font-weight: 900; color: #c9d6cf; margin-bottom: 9px; }
 .picker-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 .pick, .pick-none {
@@ -129,10 +112,6 @@ body.no-scroll { overflow: hidden; }
 .pick-none { width: 100%; margin-top: 8px; padding: 11px; font-size: 13px; font-weight: 800; }
 .pick.is-picked, .pick-none.is-picked { border-color: #31d968; background: rgba(49, 217, 104, .12); }
 
-.bundle-total { display: flex; align-items: baseline; justify-content: space-between; margin: 16px 0 12px; }
-.bundle-total span { font-size: 13px; font-weight: 800; color: #c9d6cf; }
-.bundle-total b { font-size: 40px; font-weight: 950; letter-spacing: -1.6px; color: #8dffad; display: inline-block; }
-.bundle-total b.bump { animation: bump .45s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes bump { 0% { transform: scale(1.25); color: #ffd23f; } 100% { transform: none; } }
 
 .bundle-done { text-align: center; padding: 26px 4px 6px; }
@@ -153,8 +132,8 @@ body.no-scroll { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slot-empty, .slot-opened, .picker, .done-icon, .bundle-total b.bump { animation: none; }
-  .bundle-sheet, .bundle-backdrop, .bundle-progress-bar { transition: none; }
+  .picker, .done-icon, .kit-price.bump { animation: none; }
+  .bundle-sheet, .bundle-backdrop { transition: none; }
 }
 
 /* =========================================================
@@ -182,7 +161,6 @@ body.no-scroll { overflow: hidden; }
 .quick-list b { font-size: 16px; }
 .quick-list small { font-size: 14px; color: #4b5852; }
 .order-lead { font-size: 17px; line-height: 1.45; color: #e2eee7; }
-.order-badge { font-size: 13px; }
 .order .order-points { grid-template-columns: 1fr; gap: 8px; }
 .order .order-points span { font-size: 16px; }
 .faq summary { font-size: 17px; }
@@ -235,12 +213,7 @@ body.no-scroll { overflow: hidden; }
 }
 
 /* Вікно набору: великі написи, поля й кнопка */
-.bundle-kicker { font-size: 14px; }
 .bundle-close { width: 48px; height: 48px; font-size: 30px; top: 10px; right: 10px; }
-.bundle-progress-label { font-size: 15px; color: #e2eee7; }
-.slot { min-height: 0; }
-.slot b { font-size: 17px; }
-.slot small { font-size: 14px; color: #c9d6cf; }
 .picker-title { font-size: 16px; color: #e2eee7; }
 .picker-grid { grid-template-columns: 1fr; gap: 8px; }
 .pick { display: grid; grid-template-columns: 64px 1fr; column-gap: 12px; align-items: center; padding: 8px; }
@@ -250,15 +223,14 @@ body.no-scroll { overflow: hidden; }
 .pick b { font-size: 17px; display: block; }
 .pick small { font-size: 14px; color: #c9d6cf; display: block; }
 .pick-none { padding: 16px; font-size: 17px; }
-.bundle-total span { font-size: 17px; color: #e2eee7; }
-.bundle .order-form { padding: 18px 16px; }
-.bundle .order-form label { font-size: 18px; margin-bottom: 8px; }
+.bundle .order-form { padding: 14px 14px; }
+.bundle .order-form label { font-size: 18px; margin-bottom: 6px; }
 .bundle .order-form input {
-  height: 62px;
+  height: 58px;
   font-size: 22px;
   border: 2px solid #b9cbc1;
   border-radius: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .bundle .order-form input::placeholder { color: #8c9993; }
 .bundle .order-form button {
