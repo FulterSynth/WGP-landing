@@ -1,15 +1,13 @@
 /* =========================================================
    Теплий матрац — script.js
-   ЧЕРНЕТКА: ORDERS_ENABLED = false, замовлення нікуди не надсилаються.
-   Перед запуском: домовитися з 7leads, як передавати замовлення,
-   додати товар у Make та LP-CRM, підключити піксель.
+   Замовлення йде у Make, звідти в LP-CRM (товар 15) і Telegram.
+   Make впізнає товар за словом «матрац» у назві.
    ========================================================= */
 
 (function () {
   'use strict';
 
-  const ORDERS_ENABLED = false;
-  const ORDER_URL = '';
+  const MAKE_WEBHOOK_URL = 'https://hook.eu1.make.com/hmmvr88wndy4t4h026hmkkbwmene7bjk';
 
   const SIZES = {
     '150': { label: '150×200 см', price: 1790 },
@@ -42,6 +40,14 @@
     if (type) formNote.classList.add(type);
   }
 
+  function track(event) {
+    if (typeof window.wgpTrack !== 'function') return;
+    window.wgpTrack(event, {
+      content_name: 'Теплий матрац ' + SIZES[size].label, content_ids: ['MATRAC-4387'],
+      content_type: 'product', value: SIZES[size].price, currency: 'UAH'
+    });
+  }
+
   function openBundle(key) {
     size = SIZES[key] ? key : '150';
     $('bundleBuild').hidden = false;
@@ -51,6 +57,7 @@
     bundle.hidden = false;
     document.body.classList.add('no-scroll');
     requestAnimationFrame(function () { bundle.classList.add('open'); });
+    track('InitiateCheckout');
   }
 
   function closeBundle() {
@@ -60,7 +67,12 @@
   }
 
   document.querySelectorAll('[data-buy]').forEach(function (b) {
-    b.addEventListener('click', function () { openBundle(b.getAttribute('data-buy')); });
+    b.addEventListener('click', function () {
+      if (typeof window.wgpTrackCustom === 'function') {
+        window.wgpTrackCustom('BuyClick', { place: b.getAttribute('data-place') });
+      }
+      openBundle(b.getAttribute('data-buy'));
+    });
   });
   document.querySelectorAll('[data-size]').forEach(function (b) {
     b.addEventListener('click', function () { size = b.getAttribute('data-size'); render(); });
@@ -85,18 +97,18 @@
     const phone = normalizePhone($('phone').value);
     if (name.length < 2) { showNote('Напишіть ваше ім’я', 'error'); $('name').focus(); return; }
     if (!phone) { showNote('Перевірте номер. Приклад: 097\u00a0123\u00a045\u00a067', 'error'); $('phone').focus(); return; }
-    if (!ORDERS_ENABLED) { showNote('Це чернетка сторінки, замовлення ще не приймаються.', 'error'); return; }
 
     const s = SIZES[size];
     submitBtn.disabled = true;
     showNote('Обробка замовлення…', null);
     try {
-      const res = await fetch(ORDER_URL, {
+      const res = await fetch(MAKE_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ product: 'Теплий матрац ' + s.label, price: s.price, name: name, phone: phone })
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      track('Lead');
       $('doneText').textContent = 'Теплий матрац ' + s.label + ' · ' + s.price + ' грн при отриманні. Ми зателефонуємо, щоб підтвердити.';
       form.reset();
       $('bundleBuild').hidden = true;
