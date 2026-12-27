@@ -1,0 +1,36 @@
+/* Теплий матрац: доповнення до ../at-888/at888.css */
+.quick-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+.quick-wide { grid-column: 1 / -1; }
+button.cta-big { width: 100%; cursor: pointer; font-family: inherit; }
+.hero-media img { object-fit: contain; background: #fff; }
+.buy-card img { object-fit: contain; }
+
+
+.hero-media img { object-fit: cover; }
+
+.size-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.size-card {
+  display: grid; gap: 6px; padding: 16px 10px; border: 0; border-radius: 18px;
+  background: #fff; color: #0a1511; font-family: inherit; text-align: center; cursor: pointer;
+}
+.size-card b { font-size: 18px; }
+.size-card span { font-size: 24px; font-weight: 900; }
+.size-card small { padding: 10px; border-radius: 12px; background: #23d75f; font-size: 16px; font-weight: 800; }
+.size-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.size-switch button {
+  min-height: 48px; border: 2px solid #cfd8d3; border-radius: 14px; background: #fff;
+  color: #0a1511; font: inherit; font-weight: 800; cursor: pointer;
+}
+.size-switch button.is-picked { border-color: #23d75f; background: #e9fbef; }
+.honest ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.honest li {
+  padding: 13px 14px; border-radius: 14px; background: #f3f7f5; border: 1px solid #dbe5df;
+  font-size: 16px; line-height: 1.4; color: #22302a;
+}
