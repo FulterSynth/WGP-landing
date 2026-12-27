@@ -23,7 +23,7 @@
   const ADDONS = {
     garland: { name: 'USB-гірлянда «Роса» 3 м', short: 'USB-гірлянда', img: '../at-888/img/gift-garland.webp' },
     flashlight: { name: 'кишеньковий ліхтарик MX511S', short: 'Ліхтарик', img: '../at-888/img/gift-flashlight.webp' },
-    bulb: { name: 'лампа E27 з акумулятором', short: 'Лампа E27', img: '../at-888/img/gift-bulb.webp' }
+    lantern: { name: 'кемпінговий ліхтар 30LED', short: 'Кемпінговий ліхтар', img: 'img/likhtar-kempinh.webp' }
   };
 
   const state = { key: 'BDZ-155-A', addon: null };
