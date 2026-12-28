@@ -75,7 +75,7 @@
     } else {
       slotMainNote.textContent = 'у кейсі, без балончика';
       slotAddon.className = 'addon-row';
-      slotAddon.innerHTML = '<span>🎁 Додати річ, +' + ADDON_PRICE + '\u00a0грн</span><small>за бажанням</small>';
+      slotAddon.innerHTML = '<span>🔦 Додати ліхтарик, +' + ADDON_PRICE + '\u00a0грн</span><small>або інше</small>';
     }
     priceEl.textContent = totalPrice() + ' грн';
     submitBtn.textContent = '✅ Замовити за ' + totalPrice() + '\u00a0грн';

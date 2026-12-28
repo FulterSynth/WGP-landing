@@ -27,3 +27,10 @@ button.cta-big { width: 100%; cursor: pointer; font-family: inherit; }
   background: #fff8e1; border: 1px solid #f0d68a;
   font-size: 16px; line-height: 1.4; color: #33290a;
 }
+
+/* Рекомендоване доповнення (ліхтарик) */
+.pick-top:not(.is-picked) { border: 2px solid #ffd23f; background: rgba(255, 210, 63, .12); }
+.pick-tag {
+  display: table; margin-bottom: 4px; padding: 2px 9px; border-radius: 8px;
+  font-size: 15px; font-style: normal; font-weight: 800; color: #14201a; background: #ffd23f;
+}
