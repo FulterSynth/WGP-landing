@@ -1,0 +1,54 @@
+/* Компресор для шин: доповнення до ../at-888/at888.css */
+.quick-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+.quick-wide { grid-column: 1 / -1; }
+button.cta-big { width: 100%; cursor: pointer; font-family: inherit; }
+.buy-card img { object-fit: contain; }
+
+/* Попередження, які треба побачити до замовлення */
+.need-gas {
+  grid-column: 1 / -1;
+  padding: 11px 13px; border-radius: 14px;
+  background: rgba(255, 210, 63, .14);
+  border: 1.5px solid rgba(255, 210, 63, .6);
+  font-size: 16px; line-height: 1.4; color: #fff;
+}
+.need-gas b { color: #ffd23f; }
+.safety ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.safety li {
+  padding: 13px 14px; border-radius: 14px;
+  background: #fff8e1; border: 1px solid #f0d68a;
+  font-size: 16px; line-height: 1.4; color: #33290a;
+}
+
+/* Рекомендоване доповнення (набір від проколів) */
+.pick-top:not(.is-picked) { border: 2px solid #ffd23f; background: rgba(255, 210, 63, .12); }
+.pick-tag {
+  display: table; margin-bottom: 4px; padding: 2px 9px; border-radius: 8px;
+  font-size: 15px; font-style: normal; font-weight: 800; color: #14201a; background: #ffd23f;
+}
+
+/* Доставку платить покупець: видно поруч із ціною */
+.hero .cod-badge { font-size: 16px; line-height: 1.3; }
+.pick b .pick-price { color: #8dffad; white-space: nowrap; }
+
+/* Кроки */
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 8px; }
+.steps li {
+  counter-increment: s; position: relative; min-height: 58px;
+  padding: 14px 14px 14px 62px; border-radius: 16px;
+  background: #fff; border: 1px solid var(--line); font-size: 17px; line-height: 1.4;
+}
+.steps li::before {
+  content: counter(s); position: absolute; left: 13px; top: 11px;
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 19px; font-weight: 900; color: #07110d; background: var(--green);
+}
+.set-photo { margin: 0 0 12px; border-radius: 18px; border: 1px solid var(--line); overflow: hidden; background: #fff; }
+.set-photo img { width: 100%; height: auto; }
