@@ -31,7 +31,7 @@
   window.fbq('track', 'PageView');
   window.fbq('track', 'ViewContent', {
     content_name: 'LY-1096', content_ids: ['LY-1096'], content_type: 'product',
-    value: 899, currency: 'UAH'
+    value: 849, currency: 'UAH'
   });
 
   function send(method, event, params) {
