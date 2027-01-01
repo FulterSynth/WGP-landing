@@ -13,7 +13,7 @@
   const MAKE_WEBHOOK_URL = 'https://hook.eu1.make.com/hmmvr88wndy4t4h026hmkkbwmene7bjk';
 
   const VARIANTS = {
-    'LY-1096': { title: 'Компресор для шин', product: 'Компресор для шин LY-1096', price: 849, img: 'img/kompresor.webp' }
+    'LY-1096': { title: 'Компресор для шин', product: 'Компресор для шин LY-1096', price: 849, img: 'img/mini.webp' }
   };
 
   // Ціни мають збігатися з цінами доповнень у сценарії Make
@@ -39,9 +39,10 @@
   const form = $('orderForm');
   const submitBtn = $('submitBtn');
   const formNote = $('formNote');
-  const confetti = $('confetti');
   const stickyBuy = $('stickyBuy');
-  const orderSection = $('order');
+  const page = $('page');
+  const sheet = $('bundleSheet');
+  let opener = null;
 
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -69,33 +70,19 @@
       const a = ADDONS[state.addon];
       slotMainNote.textContent = '+ ' + a.short;
       slotAddon.className = 'addon-row is-added';
-      slotAddon.innerHTML = '<span>✅ ' + a.short + '</span><small>змінити</small>';
+      slotAddon.innerHTML = '<span>Додано: ' + a.short + '</span><small>Змінити</small>';
     } else {
       slotMainNote.textContent = 'чохол і насадки в комплекті';
       slotAddon.className = 'addon-row';
-      slotAddon.innerHTML = '<span>🔧 Додати набір від проколів, +' + ADDONS.repair.price + '\u00a0грн</span><small>або інше</small>';
+      slotAddon.innerHTML = '<span>Додати набір від проколів або ліхтарик</span><small>від ' + ADDONS.repair.price + '\u00a0грн</small>';
     }
     priceEl.textContent = totalPrice() + ' грн';
-    submitBtn.textContent = '✅ Замовити за ' + totalPrice() + '\u00a0грн';
+    submitBtn.textContent = 'Замовити за ' + totalPrice() + '\u00a0грн';
     picker.querySelectorAll('[data-addon]').forEach(function (b) {
-      b.classList.toggle('is-picked', b.getAttribute('data-addon') === (state.addon || 'none'));
+      const picked = b.getAttribute('data-addon') === (state.addon || 'none');
+      b.classList.toggle('is-picked', picked);
+      b.setAttribute('aria-pressed', String(picked));
     });
-  }
-
-  function burst(count) {
-    if (reduceMotion || !confetti) return;
-    const colors = ['#23d75f', '#a9ff36', '#ffd23f', '#ffffff', '#5ce1ff'];
-    for (let i = 0; i < count; i++) {
-      const p = document.createElement('i');
-      p.style.left = (35 + Math.random() * 30) + '%';
-      p.style.background = colors[i % colors.length];
-      p.style.setProperty('--dx', (Math.random() * 360 - 180) + 'px');
-      p.style.setProperty('--dy', (Math.random() * -260 - 140) + 'px');
-      p.style.setProperty('--rot', (Math.random() * 720 - 360) + 'deg');
-      p.style.animationDelay = (Math.random() * 0.12) + 's';
-      confetti.appendChild(p);
-      setTimeout(function () { p.remove(); }, 1600);
-    }
   }
 
   function track(event, params) {
@@ -119,15 +106,20 @@
     showNote(NOTE, null);
     render();
     bundle.hidden = false;
+    page.inert = true;
     document.body.classList.add('no-scroll');
     requestAnimationFrame(function () { bundle.classList.add('open'); });
+    sheet.scrollTop = 0;
+    sheet.focus({ preventScroll: true });
     track('InitiateCheckout', productParams());
   }
 
   function closeBundle() {
     bundle.classList.remove('open');
     document.body.classList.remove('no-scroll');
-    setTimeout(function () { bundle.hidden = true; }, reduceMotion ? 0 : 220);
+    page.inert = false;
+    if (opener) opener.focus({ preventScroll: true });
+    setTimeout(function () { bundle.hidden = true; }, reduceMotion ? 0 : 320);
   }
 
   // BuyClick показує, яку саме кнопку «Купити» натискають (верхню, в картці чи нижню).
@@ -136,6 +128,7 @@
       if (typeof window.wgpTrackCustom === 'function') {
         window.wgpTrackCustom('BuyClick', { place: btn.getAttribute('data-place') });
       }
+      opener = btn;
       openBundle(btn.getAttribute('data-buy'));
     });
   });
@@ -163,7 +156,6 @@
       slotAddon.setAttribute('aria-expanded', 'false');
       render();
       if (state.addon !== had) bumpPrice();
-      if (state.addon && !had) burst(36);
     });
   });
 
@@ -171,6 +163,7 @@
     formNote.textContent = text;
     formNote.classList.remove('error', 'success');
     if (type) formNote.classList.add(type);
+    ['name', 'phone'].forEach(function (id) { $(id).removeAttribute('aria-invalid'); });
   }
 
   // Приймає номер у будь-якому звичному вигляді: 097…, 97…, 8 097…, 380…, +380…
@@ -207,35 +200,38 @@
     e.preventDefault();
     const data = { name: $('name').value.trim(), phone: $('phone').value.trim() };
     const error = validate(data);
-    if (error) { showNote(error.text, 'error'); $(error.field).focus(); return; }
+    if (error) { showNote(error.text, 'error'); $(error.field).setAttribute('aria-invalid', 'true'); $(error.field).focus(); return; }
 
     submitBtn.disabled = true;
     const originalText = submitBtn.innerHTML;
-    submitBtn.innerHTML = 'Відправляємо...';
-    showNote('Обробка замовлення…', null);
+    submitBtn.innerHTML = 'Відправляємо…';
+    showNote(NOTE, null);
 
     try {
       await submitOrder(data);
       track('Lead', productParams());
-      $('doneText').textContent = productName() + ' · ' + totalPrice() +
-        ' грн + доставка, оплата при отриманні. Ми зателефонуємо, щоб підтвердити замовлення.';
+      $('doneText').textContent = VARIANTS[state.key].title + (state.addon ? ' + ' + ADDONS[state.addon].short.toLowerCase() : '') +
+        ': ' + totalPrice() + '\u00a0грн і доставка, оплата при отриманні. Ми зателефонуємо, щоб підтвердити замовлення.';
       form.reset();
       build.hidden = true;
       done.hidden = false;
-      burst(60);
+      sheet.focus();
     } catch (err) {
       console.error('[LY-1096] Помилка:', err.message);
-      showNote('Помилка відправки. Спробуйте ще раз.', 'error');
+      showNote('Замовлення не відправилося. Перевірте інтернет і натисніть ще раз.', 'error');
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalText;
     }
   });
 
-  if (stickyBuy && orderSection && 'IntersectionObserver' in window) {
+  // Нижня смужка з'являється лише тоді, коли на екрані немає іншої кнопки «Купити»
+  if (stickyBuy && 'IntersectionObserver' in window) {
+    const visible = new Set();
     const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) { stickyBuy.classList.toggle('hidden', entry.isIntersecting); });
-    }, { threshold: 0.15 });
-    observer.observe(orderSection);
+      entries.forEach(function (e) { visible[e.isIntersecting ? 'add' : 'delete'](e.target); });
+      stickyBuy.hidden = visible.size > 0;
+    }, { threshold: 0.6 });
+    document.querySelectorAll('main [data-buy]').forEach(function (b) { observer.observe(b); });
   }
 })();
