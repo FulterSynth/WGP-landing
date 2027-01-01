@@ -3,119 +3,175 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#07110d">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
   <meta name="description" content="Акумуляторний компресор для шин LY-1096. Сам зупиняється на потрібному тиску. 849 грн, оплата при отриманні.">
   <meta name="referrer" content="no-referrer">
   <title>Компресор для шин на акумуляторі за 849 грн</title>
-  <link rel="stylesheet" href="../style.css?v=4">
-  <link rel="stylesheet" href="../at-888/at888.css?v=8">
-  <link rel="stylesheet" href="kompresor.css?v=1">
+  <link rel="preload" as="image" href="img/koleso.webp" fetchpriority="high">
+  <link rel="stylesheet" href="kompresor.css?v=2">
   <script src="pixel.js?v=1"></script>
 </head>
 <body>
-  <main class="site-shell">
-
-    <header class="topbar">
-      <div class="brand-mark" aria-label="Sunset">Sunset</div>
-      <div class="topbar-badge">Оплата при отриманні</div>
+  <div id="page">
+    <header class="topbar wrap">
+      <b>Sunset</b>
+      <span>Оплата при отриманні</span>
     </header>
 
-    <!-- ===== HERO ===== -->
-    <section class="hero section-pad">
-      <div class="eyebrow">
-        <span class="pulse"></span> Працює без дротів
-      </div>
-      <h1>Спустило колесо?<br><span>Накачайте самі</span></h1>
-      <p class="hero-copy">
-        Компресор на акумуляторі. Виставили тиск, натиснули кнопку, і він сам зупиниться, коли колесо готове.
-      </p>
+    <main>
+      <!-- ===== ПЕРШИЙ ЕКРАН ===== -->
+      <section class="hero wrap">
+        <div class="hero-head">
+          <h1><span>Спустило колесо?</span> <span>Накачайте самі.</span></h1>
+          <p class="lead">Компресор на акумуляторі, який сам зупиняється на потрібному тиску.</p>
+        </div>
+        <div class="hero-img"><img src="img/koleso.webp" alt="Компресор LY-1096 стоїть біля колеса авто, шланг під’єднано, на екрані 35.0" fetchpriority="high" width="1200" height="1200"></div>
+        <div class="hero-buy">
+          <p class="price">849 грн <small>+ доставка від 90 грн</small></p>
+          <button type="button" class="buy" data-buy="LY-1096" data-place="hero">Купити</button>
+          <p class="note">Без передоплати. Платите на пошті після огляду.</p>
+        </div>
+      </section>
 
-      <figure class="media-card hero-media">
-        <img src="img/kompresor-koleso.webp?v=2" alt="Акумуляторний компресор LY-1096 стоїть біля колеса авто, шланг під'єднано" loading="eager" fetchpriority="high" width="1100" height="1100">
-      </figure>
+      <!-- ===== ЯК ЗАМОВЛЯЮТЬ: три головні відповіді ===== -->
+      <ul class="trust wrap">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h14.5A1.5 1.5 0 0 1 20 9v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18V6.5A1.5 1.5 0 0 1 5.5 5H17"/><path d="M16 13.5h.01"/></svg><b>Оплата після огляду</b><span>на Новій Пошті</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8.5l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8.5"/></svg><b>Доставка від 90 грн</b><span>за тарифом пошти</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b>Відправка 1–3 дні</b><span>після дзвінка</span></li>
+      </ul>
 
-      <div class="offer-card">
+      <!-- ===== ЖИВИЙ ЕКРАН ===== -->
+      <section class="demo" aria-labelledby="demoTitle">
+        <div class="wrap demo-grid">
+          <div class="demo-head">
+            <h2 id="demoTitle">Зупиняється сам</h2>
+            <p class="lead">Виставте тиск і натисніть «Старт». Спробуйте просто тут, на екрані компресора.</p>
+          </div>
+
+          <div class="device" id="device">
+            <img src="img/ekran.webp" alt="Екран і кнопки компресора" loading="lazy" width="1000" height="1000">
+            <svg class="leds" viewBox="0 0 1000 1000" aria-hidden="true">
+            <polygon data-d="0" data-s="a" class="on" points="356.8,395.7 415,395.9 415,381.9 356.8,381.8"/>
+            <polygon data-d="0" data-s="b" class="on" points="414.6,440 428.2,440 428.2,395.4 414.6,395.4"/>
+            <polygon data-d="0" data-s="c" class="on" points="414.6,497.6 428.2,497.7 428.2,453.1 414.6,453"/>
+            <polygon data-d="0" data-s="d" class="on" points="356.9,510.7 415,511.1 415,497.1 356.9,496.8"/>
+            <polygon data-d="0" data-s="e" points="344.6,497.2 357.3,497.3 357.3,452.8 344.6,452.7"/>
+            <polygon data-d="0" data-s="f" points="344.6,439.7 357.3,439.8 357.3,395.3 344.6,395.2"/>
+            <polygon data-d="0" data-s="g" class="on" points="356.9,453.2 415,453.5 415,439.5 356.9,439.3"/>
+            <polygon data-d="1" data-s="a" class="on" points="469.3,395.9 530.7,395.9 530.8,382 469.2,382"/>
+            <polygon data-d="1" data-s="b" points="530.3,440.1 544.2,440.1 544.2,395.5 530.3,395.5"/>
+            <polygon data-d="1" data-s="c" class="on" points="530.3,497.8 544.2,497.7 544.2,453.1 530.3,453.1"/>
+            <polygon data-d="1" data-s="d" class="on" points="469.3,511.2 530.7,511.2 530.7,497.3 469.3,497.3"/>
+            <polygon data-d="1" data-s="e" points="455.8,497.7 469.7,497.8 469.7,453.1 455.8,453.1"/>
+            <polygon data-d="1" data-s="f" class="on" points="455.8,440.1 469.7,440.1 469.7,395.5 455.8,395.5"/>
+            <polygon data-d="1" data-s="g" class="on" points="469.3,453.6 530.7,453.6 530.7,439.7 469.3,439.7"/>
+            <polygon data-d="2" data-s="a" class="on" points="585,395.9 643.2,395.7 643.2,381.8 585,381.9"/>
+            <polygon data-d="2" data-s="b" class="on" points="642.7,439.8 655.4,439.7 655.4,395.2 642.7,395.3"/>
+            <polygon data-d="2" data-s="c" class="on" points="642.7,497.3 655.4,497.2 655.4,452.7 642.7,452.8"/>
+            <polygon data-d="2" data-s="d" class="on" points="585,511.1 643.1,510.7 643.1,496.8 585,497.1"/>
+            <polygon data-d="2" data-s="e" class="on" points="571.8,497.7 585.4,497.6 585.4,453 571.8,453.1"/>
+            <polygon data-d="2" data-s="f" class="on" points="571.8,440 585.4,440 585.4,395.4 571.8,395.4"/>
+            <polygon data-d="2" data-s="g" points="585,453.5 643.1,453.2 643.1,439.3 585,439.5"/>
+            </svg>
+            <button type="button" class="key" id="keyMinus" style="left:42.2%;top:82.7%" aria-label="Менше тиску"></button>
+            <button type="button" class="key" id="keyPlus" style="left:50.0%;top:69.8%" aria-label="Більше тиску"></button>
+            <button type="button" class="key" id="keyPower" style="left:64.0%;top:69.6%" aria-label="Старт або стоп"></button>
+          </div>
+
+          <div class="demo-side">
+            <p class="demo-status" id="demoStatus" role="status">Виставлено 35 PSI, це 2,4 бар</p>
+            <div class="demo-keys">
+              <button type="button" class="round" id="btnMinus" aria-label="Зменшити тиск">−</button>
+              <button type="button" class="start" id="btnStart">Старт</button>
+              <button type="button" class="round" id="btnPlus" aria-label="Збільшити тиск">+</button>
+            </div>
+            <p class="note">Це показ на сторінці. Справжнє колесо качається довше.</p>
+          </div>
+
+          <ol class="steps">
+            <li>Під’єднайте шланг до колеса.</li>
+            <li>Виставте тиск. Потрібне число зазвичай є на наклейці у дверях авто.</li>
+            <li>Натисніть старт і чекайте, поки зупиниться.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===== КОМПЛЕКТ ===== -->
+      <section class="wrap block" aria-labelledby="kitTitle">
+        <h2 id="kitTitle">Одна коробка для авто, велосипеда й м’яча</h2>
+        <p class="lead">Усе це йде разом із компресором за 849 грн.</p>
+        <ul class="kit">
+          <li class="kit-main">
+            <img src="img/k-kompresor.webp" alt="" loading="lazy" width="369" height="900">
+            <b>Компресор</b>
+            <span>свій акумулятор, прикурювач не потрібен</span>
+          </li>
+          <li>
+            <img src="img/k-shlang.webp" alt="" loading="lazy" width="220" height="220">
+            <b>Шланг</b>
+            <span>до колеса авто</span>
+          </li>
+          <li>
+            <img src="img/k-kabel.webp" alt="" loading="lazy" width="220" height="220">
+            <b>Кабель USB‑C</b>
+            <span>заряджати від зарядки телефона чи павербанка</span>
+          </li>
+          <li>
+            <img src="img/k-velo.webp" alt="" loading="lazy" width="220" height="220">
+            <b>Перехідник</b>
+            <span>для велосипеда</span>
+          </li>
+          <li>
+            <img src="img/k-holka.webp" alt="" loading="lazy" width="220" height="220">
+            <b>Голка</b>
+            <span>для м’яча</span>
+          </li>
+          <li>
+            <img src="img/k-konusy.webp" alt="" loading="lazy" width="220" height="220">
+            <b>Дві конусні насадки</b>
+            <span>для матраца та інших надувних речей</span>
+          </li>
+        </ul>
+        <p class="note">Ще в коробці є чохол, його на зображеннях немає.</p>
+      </section>
+
+      <!-- ===== ХАРАКТЕРИСТИКИ ===== -->
+      <section class="wrap block" aria-labelledby="specTitle">
+        <h2 id="specTitle">Характеристики</h2>
+        <dl class="specs">
+          <div><dt>Найбільший тиск</dt><dd>150 PSI (10,3 бар)</dd></div>
+          <div><dt>Одиниці на екрані</dt><dd>PSI, BAR, KPA, кг⁠/⁠см²</dd></div>
+          <div><dt>Автостоп</dt><dd>є</dd></div>
+          <div><dt>Ліхтар</dt><dd>вбудований</dd></div>
+          <div><dt>Заряджання</dt><dd>USB‑C</dd></div>
+          <div><dt>Упаковка</dt><dd>приблизно 10 × 15 × 15 см</dd></div>
+          <div><dt>Модель</dt><dd>LY‑1096</dd></div>
+        </dl>
+      </section>
+
+      <!-- ===== ЗАМОВЛЕННЯ ===== -->
+      <section id="order" class="order" aria-labelledby="orderTitle">
+        <div class="wrap order-grid">
+          <div>
+            <h2 id="orderTitle">Замовити компресор</h2>
+            <p class="lead">Залиште ім’я і телефон. Ми передзвонимо, підтвердимо замовлення й назвемо точну суму доставки.</p>
+          </div>
+          <div class="order-card">
+            <dl class="specs">
+              <div><dt>Компресор з насадками й чохлом</dt><dd>849 грн</dd></div>
+              <div><dt>Доставку Новою Поштою оплачуєте ви</dt><dd>від 90 грн</dd></div>
+              <div><dt>Передоплата</dt><dd>немає</dd></div>
+            </dl>
+            <button type="button" class="buy" data-buy="LY-1096" data-place="card">Купити компресор</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ПИТАННЯ ===== -->
+      <section class="wrap block faq" aria-labelledby="faqTitle">
+        <h2 id="faqTitle">Питання перед покупкою</h2>
         <div>
-          <div class="offer-label">Ціна компресора</div>
-          <div class="price">849<small> грн</small></div>
-        </div>
-        <div class="cod-badge">
-          <span>🚚 + доставка<br>від 90 грн</span>
-        </div>
-      </div>
-
-      <button type="button" class="cta cta-main cta-btn cta-big" data-buy="LY-1096" data-place="hero">
-        🛒 Купити
-      </button>
-      <p class="microcopy">
-        Без передоплати. Доставку Новою Поштою оплачуєте ви.
-      </p>
-
-      <div class="spec-grid">
-        <div class="spec"><b>🔋 Без дротів</b><span>свій акумулятор</span></div>
-        <div class="spec"><b>🛑 Автостоп</b><span>зупиняється сам</span></div>
-        <div class="spec"><b>🔦 Ліхтар</b><span>видно вночі</span></div>
-      </div>
-    </section>
-
-    <!-- ===== ЧОМУ БЕРУТЬ ===== -->
-    <section class="soft-section section-pad quick">
-      <h2>Чому це зручно</h2>
-      <div class="quick-list">
-        <div><span>🚗</span><b>Прикурювач не потрібен</b><small>Качає від свого акумулятора, далеко від розетки.</small></div>
-        <div><span>🔢</span><b>Тиск на екрані</b><small>Великі цифри. Окремий манометр не потрібен.</small></div>
-        <div><span>🔌</span><b>Заряджання USB&#8209;C</b><small>Від зарядки телефона або павербанка.</small></div>
-        <div><span>🚲</span><b>Не лише для авто</b><small>Велосипед, м'яч, надувний матрац.</small></div>
-        <div class="quick-wide"><span>💵</span><b>Платите на пошті</b><small>Спочатку оглядаєте, потім платите.</small></div>
-      </div>
-    </section>
-
-    <!-- ===== ЯК КОРИСТУВАТИСЯ ===== -->
-    <section class="section-pad">
-      <h2>Як накачати колесо</h2>
-      <ol class="steps">
-        <li>Під'єднайте шланг до колеса.</li>
-        <li>Кнопками «+» і «−» виставте тиск. Потрібне число зазвичай є на наклейці у дверях авто.</li>
-        <li>Натисніть старт. Компресор зупиниться сам.</li>
-      </ol>
-    </section>
-
-    <!-- ===== КОМПЛЕКТ ===== -->
-    <section class="soft-section section-pad">
-      <h2>Що в комплекті</h2>
-      <figure class="set-photo">
-        <img src="img/kompresor-komplekt.webp" alt="Компресор, шланг, кабель USB-C і насадки" loading="lazy" width="1100" height="880">
-      </figure>
-      <p class="hero-copy">Компресор, шланг, кабель USB-C, набір насадок і чохол.</p>
-    </section>
-
-    <!-- ===== ЗАМОВЛЕННЯ ===== -->
-    <section id="order" class="order section-pad">
-      <h2>Замовити компресор</h2>
-      <p class="order-lead">Натисніть «Купити», напишіть ім’я і телефон. Ми передзвонимо.</p>
-
-      <div class="buy-card">
-        <img src="img/kompresor.webp" alt="Компресор LY-1096" loading="lazy" width="96" height="96">
-        <div class="buy-card-text">
-          <b>Компресор для шин</b>
-          <small>LY-1096, акумуляторний, з чохлом</small>
-          <span class="buy-card-price">849 грн</span>
-        </div>
-        <div class="need-gas"><b>Доставку оплачуєте ви.</b> Нова Пошта, від 90 грн. Точну суму скажемо по телефону.</div>
-        <button type="button" class="buy-btn" data-buy="LY-1096" data-place="card">🛒 Купити компресор</button>
-      </div>
-
-      <div class="order-points">
-        <span>✓ Без передоплати</span>
-        <span>✓ Огляд на пошті</span>
-        <span>✓ Відправка 1–3 дні</span>
-        <span>✓ Передзвонимо й підтвердимо</span>
-      </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section class="section-pad faq">
-      <h2>Коротко про важливе</h2>
       <details>
         <summary>Чи накачає колесо легкового авто?</summary>
         <p>Так, він призначений для автомобільних і велосипедних шин. Найбільший тиск 150 PSI, це 10,3 бар. У легкових авто зазвичай 2–2,5 бар.</p>
@@ -136,33 +192,29 @@
         <summary>Як платити і скільки коштує доставка?</summary>
         <p>Платите на Новій Пошті при отриманні, після огляду: 849 грн за компресор і доставка за тарифом пошти, від 90 грн.</p>
       </details>
-    </section>
+        </div>
+      </section>
+    </main>
 
-    <footer>
-      <p>© 2026 Магазин Sunset.</p>
-      <p>Оплата при отриманні</p>
-    </footer>
-  </main>
+    <footer class="wrap">Магазин Sunset. Оплата при отриманні.</footer>
 
-  <div class="sticky-buy" id="stickyBuy">
-    <div>
-      <small>+ доставка</small>
-      <b>849 грн</b>
+    <div class="sticky" id="stickyBuy" hidden>
+      <p class="price">849 грн <small>+ доставка</small></p>
+      <button type="button" class="buy" data-buy="LY-1096" data-place="sticky">Купити</button>
     </div>
-    <button type="button" class="sticky-btn" data-buy="LY-1096" data-place="sticky">🛒 Купити</button>
   </div>
 
   <!-- ===== ВІКНО ЗАМОВЛЕННЯ ===== -->
   <div class="bundle" id="bundle" hidden>
     <div class="bundle-backdrop" data-close></div>
-    <div class="bundle-sheet" role="dialog" aria-modal="true" aria-labelledby="bundleTitle">
-      <button type="button" class="bundle-close" data-close aria-label="Закрити">×</button>
+    <div class="bundle-sheet" id="bundleSheet" role="dialog" aria-modal="true" aria-labelledby="bundleTitle" tabindex="-1">
+      <button type="button" class="bundle-close" data-close aria-label="Закрити"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 
       <div id="bundleBuild">
         <h2 id="bundleTitle">Ваше замовлення</h2>
 
         <div class="kit-row">
-          <img id="slotMainImg" src="img/kompresor.webp" alt="">
+          <img id="slotMainImg" src="img/mini.webp" alt="" width="64" height="64">
           <div>
             <b id="slotMainName">Компресор для шин</b>
             <small id="slotMainNote">чохол і насадки в комплекті</small>
@@ -173,50 +225,40 @@
         <button type="button" class="addon-row" id="slotAddon" aria-expanded="false" aria-controls="picker"></button>
 
         <div class="picker" id="picker" hidden>
-          <div class="picker-title">Оберіть одну річ</div>
-          <div class="picker-grid">
-            <button type="button" class="pick pick-top" data-addon="repair">
-              <img src="img/nabir-prokoly.webp" alt="" loading="lazy">
-              <b><em class="pick-tag">Радимо</em>Набір від проколів, <span class="pick-price">+179 грн</span></b>
-              <small>шило, голка, клей, 3 джгути; для безкамерних шин</small>
-            </button>
-            <button type="button" class="pick" data-addon="flashlight">
-              <img src="../at-888/img/gift-flashlight.webp" alt="" loading="lazy">
-              <b>Кишеньковий ліхтарик, <span class="pick-price">+200 грн</span></b>
-              <small>акумуляторний, у кейсі</small>
-            </button>
-          </div>
-          <button type="button" class="pick-none" data-addon="none">Без доповнення</button>
+          <p class="picker-title">Оберіть одну річ</p>
+          <button type="button" class="pick" data-addon="repair">
+            <img src="img/nabir-prokoly.webp" alt="" loading="lazy" width="64" height="64">
+            <span><b>Набір від проколів, +179 грн</b><small>Радимо. Шило, голка, клей, 3 джгути для безкамерних шин</small></span>
+          </button>
+          <button type="button" class="pick" data-addon="flashlight">
+            <img src="../at-888/img/gift-flashlight.webp" alt="" loading="lazy" width="64" height="64">
+            <span><b>Кишеньковий ліхтарик, +200 грн</b><small>акумуляторний, у кейсі</small></span>
+          </button>
+          <button type="button" class="pick pick-none" data-addon="none">Без доповнення</button>
         </div>
 
-        <form class="order-form" id="orderForm" novalidate>
-          <label for="name">1. Ваше ім'я</label>
-          <input type="text" id="name" name="name" placeholder="Іван" autocomplete="name" required>
+        <form id="orderForm" novalidate>
+          <label for="name">Ваше ім’я</label>
+          <input type="text" id="name" name="name" placeholder="Іван" autocomplete="name" aria-describedby="formNote" required>
 
-          <label for="phone">2. Ваш телефон</label>
-          <input type="tel" id="phone" name="phone" placeholder="097 123 45 67" autocomplete="tel" inputmode="tel" required>
+          <label for="phone">Ваш телефон</label>
+          <input type="tel" id="phone" name="phone" placeholder="097 123 45 67" autocomplete="tel" inputmode="tel" aria-describedby="formNote" required>
 
-          <button type="submit" id="submitBtn">
-            ✅ Замовити
-          </button>
-
-          <p class="form-note" id="formNote">
-            Плюс доставка Новою Поштою, від 90 грн. Оплата при отриманні.
-          </p>
+          <p class="form-note" id="formNote" role="status"></p>
+          <button type="submit" class="buy" id="submitBtn">Замовити</button>
         </form>
       </div>
 
       <div class="bundle-done" id="bundleDone" hidden>
-        <div class="done-icon">🎉</div>
-        <h2>Замовлення прийнято!</h2>
-        <p id="doneText">Ми зателефонуємо, щоб підтвердити замовлення.</p>
-        <button type="button" class="cta cta-main cta-btn cta-big" data-close>Добре</button>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+        <h2>Замовлення прийнято</h2>
+        <p id="doneText"></p>
+        <button type="button" class="buy" data-close>Добре</button>
       </div>
     </div>
   </div>
 
-  <div class="confetti" id="confetti" aria-hidden="true"></div>
-
-  <script src="script.js?v=1"></script>
+  <script src="script.js?v=2"></script>
+  <script src="demo.js?v=1"></script>
 </body>
 </html>
