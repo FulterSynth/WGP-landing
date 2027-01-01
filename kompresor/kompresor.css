@@ -85,6 +85,9 @@ h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); }
 .start { min-width: 150px; padding: 0 28px; font-size: 1.1875rem; }
 .round { width: 56px; background: var(--paper); color: var(--ink); font-size: 1.75rem; line-height: 1; }
 .start:active, .round:active { opacity: .75; }
+.sound { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; font-size: 1rem; font-weight: 600; }
+.sound .ico { width: 24px; height: 24px; }
+.sound[aria-pressed="true"] .cross, .sound[aria-pressed="false"] .waves { display: none; }
 .steps { counter-reset: s; display: grid; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 1.6em 1fr; padding: 14px 0; border-top: 1px solid #c4c9ce; }
 .steps li::before { content: counter(s); font-weight: 800; }
@@ -127,6 +130,7 @@ h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); }
 .faq details[open] summary::after { transform: translateY(3px) rotate(225deg); }
 .faq details p { padding-bottom: 18px; color: var(--ink-2); max-width: 40em; }
 footer.wrap { padding-block: 40px calc(120px + env(safe-area-inset-bottom)); font-size: 1rem; color: var(--ink-2); }
+footer a { color: inherit; }
 
 /* Нижня смужка */
 .sticky {
